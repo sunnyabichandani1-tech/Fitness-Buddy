@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f1147">
+<title>Kavya Fit</title>
+<style>
+:root{--bg:#f6f4fb;--card:#fff;--ink:#1c1530;--mut:#6f6888;--pri:#6d3df0;--pri2:#8b6bff;--ok:#16a34a;--warn:#f59e0b;--line:#e8e4f4;--dark:#1f1147}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+#app{max-width:520px;margin:0 auto;padding:0 14px 24px}
+h1{font-size:22px;margin:0}h2{font-size:17px;margin:0 0 10px}h3{font-size:15px;margin:0 0 6px}
+.top{padding:18px 2px 8px;display:flex;justify-content:space-between;align-items:center}
+.sub{color:var(--mut);font-size:13px}
+.card{background:var(--card);border-radius:18px;padding:14px;margin:12px 0;box-shadow:0 1px 3px rgba(40,20,100,.07)}
+.row{display:flex;gap:10px;align-items:center}.sp{justify-content:space-between}.grow{flex:1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--bg);border-radius:14px;padding:10px}
+.stat b{display:block;font-size:22px}.stat span{font-size:12px;color:var(--mut)}
+.up{color:var(--ok)}.down{color:var(--ok)}.bad{color:#dc2626}
+.btn{border:0;border-radius:14px;padding:14px 16px;font-size:16px;font-weight:600;background:var(--pri);color:#fff;width:100%}
+.btn.sec{background:#ece7ff;color:var(--pri)}.btn.ghost{background:transparent;color:var(--mut);padding:10px}
+.btn.sm{width:auto;padding:8px 12px;font-size:14px;border-radius:10px}
+.btn.ok{background:var(--ok)}
+.hero{background:linear-gradient(135deg,#1f1147,#6d3df0);color:#fff;border-radius:20px;padding:18px;margin:12px 0}
+.hero .btn{background:#fff;color:var(--pri);margin-top:12px}
+.hero .sub{color:#d8ceff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:13px;color:var(--ink);text-decoration:none}
+.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:8px;padding:3px 8px;background:#ece7ff;color:var(--pri)}
+.tag.warm{background:#fff3d6;color:#a16207}.tag.str{background:#ece7ff;color:var(--pri)}.tag.stt{background:#dcfce7;color:#166534}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.wd{border-radius:12px;padding:8px 0;background:var(--bg);font-size:12px;color:var(--mut)}
+.wd b{display:block;font-size:18px;margin-top:2px;color:var(--ink)}
+.wd.done{background:#dcfce7}.wd.today{outline:2px solid var(--pri)}.wd.rest b{color:#bbb}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:10}
+.nav div{display:flex;width:100%;max-width:520px}
+.nav a{flex:1;text-align:center;padding:9px 0 8px;font-size:11px;color:var(--mut);text-decoration:none}
+.nav a i{display:block;font-style:normal;font-size:22px}.nav a.on{color:var(--pri);font-weight:700}
+input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:12px;padding:11px;width:100%;background:#fff;color:var(--ink)}
+label{font-size:12px;color:var(--mut);display:block;margin:8px 0 4px}
+table{width:100%;border-collapse:collapse;font-size:14px}th{font-size:12px;color:var(--mut);text-align:left;font-weight:600}td,th{padding:7px 4px;border-bottom:1px solid var(--line)}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.photos div{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:3/4;background:#ddd}
+.photos img{width:100%;height:100%;object-fit:cover;display:block}
+.photos span{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:3px 6px}
+.prog{height:8px;background:#e6e0fa;border-radius:8px;overflow:hidden}.prog i{display:block;height:100%;background:var(--pri)}
+.vid{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000;margin:8px 0}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.setrow{display:grid;grid-template-columns:34px 1fr 1fr 46px;gap:8px;align-items:center;margin:6px 0}
+.setrow .n{width:30px;height:30px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.setrow input{text-align:center;padding:10px 4px}
+.tick{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:#fff;font-size:20px;color:#fff}
+.tick.on{background:var(--ok);border-color:var(--ok)}
+.timer{position:fixed;left:12px;right:12px;bottom:calc(140px + env(safe-area-inset-bottom));max-width:496px;margin:0 auto;background:var(--dark);color:#fff;border-radius:16px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;z-index:11}
+.timer b{font-size:22px}.timer button{background:#ffffff22;color:#fff;border:0;border-radius:10px;padding:8px 12px}
+.note{background:#fff7e6;border-radius:12px;padding:10px;font-size:14px;color:#7a4b00;margin:8px 0}
+.how{font-size:15px;line-height:1.5}
+.del{background:none;border:0;color:#dc2626;font-size:18px}
+.empty{color:var(--mut);font-size:14px;text-align:center;padding:14px}
+.pill{font-size:12px;color:var(--mut)}
+.stepbar{position:sticky;top:0;background:var(--bg);padding:10px 0 6px;z-index:5}
+.foot{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:12px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:#fff;border-radius:16px;padding:14px;margin:8px 0;box-shadow:0 1px 3px rgba(40,20,100,.07);font:inherit;color:var(--ink)}.opt .oi{font-size:26px;width:40px;height:40px;border-radius:12px;background:#ece7ff;display:flex;align-items:center;justify-content:center}.opt b{font-size:16px}.opt .go{font-size:26px;color:var(--mut)}
+.wd small{display:block;font-size:10px;margin-top:2px;color:var(--mut)}
+.wd.done{background:#dcfce7}.wd.done b{color:#166534}.wd.part{background:#fff3d6}.wd.part b{color:#a16207}.wd.miss{background:#fee2e2}.wd.miss b{color:#b91c1c}.wd.todo b{color:#bbb}
+.legend{display:flex;justify-content:center;gap:14px;font-size:12px;color:var(--mut);margin-top:12px}.legend span{display:flex;align-items:center;gap:5px}
+.lg{width:10px;height:10px;border-radius:3px;display:inline-block}.lg.done{background:#16a34a}.lg.part{background:#f59e0b}.lg.miss{background:#dc2626}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0}
+.tile{border:0;background:#fff;border-radius:16px;padding:14px 6px;text-align:center;box-shadow:0 1px 3px rgba(40,20,100,.07);font:inherit;color:var(--ink)}
+.tile .oi{font-size:26px;display:block;margin-bottom:6px}.tile b{font-size:14px;display:block}.tile span.sub{font-size:11px;display:block;margin-top:2px;line-height:1.25}
+.lnk{background:none;border:0;color:#d8ceff;text-decoration:underline;font:inherit;font-size:14px;padding:6px 0;margin-top:6px}
+.modal{position:fixed;inset:0;background:rgba(20,10,50,.5);display:flex;align-items:flex-end;justify-content:center;z-index:30}
+.sheet{background:#fff;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:80vh;overflow:auto}
+.pickrow{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:14px;padding:13px;margin:8px 0;font:inherit;color:var(--ink)}
+.pickrow.on{border-color:var(--pri);background:#f3efff}
+.toast{position:fixed;top:calc(12px + env(safe-area-inset-top));left:12px;right:12px;max-width:496px;margin:0 auto;background:#16a34a;color:#fff;border-radius:14px;padding:14px;font-weight:700;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:40;animation:pop .25s ease}@keyframes pop{from{transform:translateY(-20px);opacity:0}to{transform:none;opacity:1}}
+.goal{background:#f3efff;border-radius:12px;padding:10px;margin:10px 0;font-size:14px}
+.actions{position:fixed;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;padding:10px 14px;background:linear-gradient(rgba(246,244,251,0),var(--bg) 35%);display:grid;grid-template-columns:64px 1fr;gap:10px;z-index:9}
+.hpill{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:999px;padding:8px 10px;font:inherit;font-size:13px;white-space:nowrap}.hero .chips{gap:6px;flex-wrap:nowrap}
+.demo{background:#ece7ff;color:var(--pri);font-size:12px;padding:6px 10px;border-radius:10px;margin:8px 0;text-align:center}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="timer"></div>
+<div id="modal"></div>
+<div id="toast"></div>
+<div class="nav"><div id="nav"></div></div>
+<script>
+const PLAN={"days":[{"k":"Day 1 Lower Quads","title":"Day 1: Lower Body (Quads, Calves, Core) + Bike HIIT","note":"About 85 min. Do the warm up first. Machine busy? Use an option in the same row.","ex":[{"n":"Goblet Squat","s":4,"r":"10 to 12","rest":"90 sec","how":"Hold one dumbbell at the chest, elbows in. Feet shoulder width. Sit down between the heels, chest up. Push the floor away to stand. 3 sec down.","safe":"Chin tucked, eyes forward. Use this in place of barbell back squat, so no bar presses on the neck.","o":["Hack Squat Machine","Dumbbell Squat (weights at sides)","Bodyweight Box Squat"],"vid":"7-80HiXX1K8"},{"n":"Leg Press","s":4,"r":"12","rest":"90 sec","how":"Feet hip width in the middle of the platform. Lower till knees come near the chest, lower back stays on the pad. Push through the full foot. Do not lock knees at the top.","safe":"Head rests on the pad, neck relaxed. Do not hold the breath for long.","o":["Hack Squat Machine","Single Leg Leg Press","Wall Sit 3 x 45 sec"],"vid":"3d8k-PiRrD0"},{"n":"Bulgarian Split Squat","s":3,"r":"10 each leg","rest":"75 sec","how":"Back foot on a bench, front foot well forward. Go straight down, push up through the front heel. Start with bodyweight, then hold dumbbells at the sides.","safe":"Dumbbells at sides only, never a bar on the shoulders.","o":["Reverse Lunge","Dumbbell Step Up","Split Squat (both feet on floor)"],"vid":"uBSoEWZu07k"},{"n":"Leg Extension","s":3,"r":"15","rest":"60 sec","how":"Knee in line with the machine pivot. Lift till legs are straight, squeeze 1 sec, lower in 3 sec. Hold the handles.","safe":"No neck load.","o":["Spanish Squat with Band","Heel Elevated Goblet Squat","Assisted Sissy Squat"],"vid":"E4YZh_nZOAM"},{"n":"Standing Calf Raise","s":3,"r":"15","rest":"45 sec","how":"Balls of feet on a step edge. Go fully down for a stretch, pause, rise high, pause at the top.","safe":"If the machine has shoulder pads, skip it and hold a dumbbell instead, to keep load off the neck.","o":["Seated Calf Raise","Single Leg Calf Raise on Step","Leg Press Calf Raise"],"vid":"PWR_1gZ-hek"},{"n":"Dead Bug (bodyweight core)","s":3,"r":"10 each side","rest":"45 sec","how":"Lie on back, arms up, knees at 90 degrees. Press lower back into the floor. Slowly lower opposite arm and leg, come back, switch.","safe":"Head stays on the floor, neck relaxed.","o":["Bird Dog","Forearm Plank","Glute Bridge March"],"vid":"urZV4VEjwbQ"},{"n":"HIIT: Stationary Bike Sprints","s":10,"r":"20 sec fast + 40 sec easy","rest":"2 min easy at end","how":"Set medium to heavy resistance. Sprint hard for 20 sec, then pedal easy for 40 sec. That is 1 round. Do 10 rounds, then 2 min easy.","safe":"Sit tall, hands light on handles, do not hunch the shoulders.","o":["Rowing Machine Intervals","Air Bike Intervals","Jump Squats 20 sec on 40 sec off"],"vid":"uXLBex9khRM"}]},{"k":"Day 2 Upper Pull","title":"Day 2: Upper Body Pull (Back, Biceps, Posture) + Easy Cardio","note":"About 85 min. Pulling moves are the best friend of the neck and posture. Keep shoulders down and away from ears.","ex":[{"n":"Band Assisted Pull Up","s":4,"r":"5 to 8","rest":"2 min","how":"Loop a band on the bar, put knee or foot in it. Start from a hang, pull shoulder blades down first, then pull chest toward the bar. 3 sec down. Use a thinner band as she gets stronger.","safe":"Do not push the chin over the bar by stretching the neck. Chest to bar, neck long.","o":["Assisted Pull Up Machine","Negative Pull Up (lower in 5 sec, 3 x 4)","Lat Pulldown"],"vid":"uSzYBHbjLFI"},{"n":"Lat Pulldown","s":3,"r":"10 to 12","rest":"90 sec","how":"Grip a little wider than shoulders. Lean back slightly, pull the bar to the upper chest, elbows down to the sides. Full stretch at the top.","safe":"Always to the front of the chest. Never behind the neck.","o":["Neutral Grip Lat Pulldown","Single Arm Cable Pulldown","Resistance Band Lat Pulldown"],"vid":"KiQ905dyIsA"},{"n":"Seated Cable Row","s":3,"r":"10 to 12","rest":"90 sec","how":"Sit tall, slight bend in knees. Pull the handle to the belly button, squeeze shoulder blades. Slow return with a full stretch.","safe":"Shoulders down. Do not shrug at the end of the pull.","o":["Chest Supported Dumbbell Row","Machine Row","Single Arm Dumbbell Row"],"vid":"gE2JGgU5x0c"},{"n":"Inverted Row (Smith machine, bodyweight)","s":3,"r":"8 to 12","rest":"75 sec","how":"Bar at hip height. Lie under it, heels on floor, body straight like a plank. Pull chest to the bar. Bend knees to make it easier, lower the bar to make it harder.","safe":"Neck in line with the body, do not poke the head forward.","o":["TRX or Ring Row","Resistance Band Row","Bent Knee Inverted Row"],"vid":"1G28qN9FCKE"},{"n":"Face Pull","s":3,"r":"15","rest":"60 sec","how":"Rope at face height. Pull toward the face, elbows high, hands move apart at the end. Light weight, slow.","safe":"Great for posture and shoulder health. Keep it light, no jerking.","o":["Band Pull Apart","Reverse Pec Deck","Prone Y Raise on Incline Bench"],"q":"Face Pull female trainer"},{"n":"Dumbbell Hammer Curl","s":3,"r":"12","rest":"60 sec","how":"Palms face each other. Elbows stay at the sides. Curl up, lower slow, no swinging.","safe":"Stand tall, shoulders relaxed.","o":["Cable Rope Hammer Curl","Incline Dumbbell Curl","Resistance Band Curl"],"vid":"0EK90kDkNLU"},{"n":"Pallof Press (core)","s":3,"r":"10 each side","rest":"45 sec","how":"Stand side on to a cable at chest height. Hold handle at chest, press arms straight, hold 2 sec, do not let the body twist.","safe":"No neck load.","o":["Side Plank","Suitcase Carry","Band Pallof Press"],"vid":"QSqUyywjPMk"},{"n":"Cardio: Incline Treadmill Walk","s":1,"r":"12 to 15 min","rest":"None","how":"Speed 5 to 5.5 km/h, incline 8 to 12. She should be able to talk, but not sing. Builds stamina without tiring the legs too much.","safe":"Do not hold the handles, swing the arms.","o":["Cross Trainer Easy Pace","Stair Climber Slow","Easy Cycling"],"q":"Incline Treadmill Walk female trainer"}]},{"k":"Day 3 Full Body HIIT","title":"Day 3: Full Body Strength Endurance + HIIT Circuit","note":"About 85 min. Strength first, then the 4 HIIT blocks. Each HIIT block: 20 sec work, 10 sec rest, 8 rounds (4 min). Rest 1 min between blocks.","ex":[{"n":"Kettlebell Swing","s":4,"r":"15","rest":"60 sec","how":"Push hips back, hike the bell between the legs, snap hips forward so the bell floats to chest height. Arms are just ropes, power comes from hips.","safe":"Start light (8 to 12 kg). Eyes forward, do not look up.","o":["Dumbbell Swing","Cable Pull Through","Dumbbell Romanian Deadlift"],"vid":"mIZHOz1pUK8"},{"n":"Push Up (progression)","s":4,"r":"8 to 12","rest":"75 sec","how":"Level 1: hands on a bench or Smith bar. Level 2: lower height. Level 3: floor. Body straight, elbows at 45 degrees, chest close to the bar or floor. When 4 x 12 is easy, go one level lower.","safe":"Head in line with the body, do not drop or lift the head.","o":["Incline Push Up on Smith Machine","Knee Push Up","Eccentric Push Up (lower in 4 sec)"],"vid":"9r9SOU3INqI"},{"n":"Dumbbell Step Up","s":3,"r":"10 each leg","rest":"75 sec","how":"Box at knee height. Whole foot on the box, push through the heel, stand tall at the top, step down slow.","safe":"Dumbbells at sides.","o":["Reverse Lunge","Walking Lunge","Bodyweight Step Up"],"vid":"wzngdMlWwvM"},{"n":"Farmer Carry","s":4,"r":"30 to 40 m walk","rest":"60 sec","how":"Hold heavy dumbbells at the sides, stand tall, shoulders back and down, short quick steps.","safe":"Do not shrug. Medium weight. If neck or top of shoulder gets tight, go lighter.","o":["Suitcase Carry (one hand)","Kettlebell Farmer Carry","Dumbbell Static Hold 30 sec"],"vid":"sZ6kHty9k1g"},{"n":"Forearm Plank","s":3,"r":"30 to 45 sec","rest":"45 sec","how":"Elbows under shoulders, squeeze glutes, ribs down. Stop the set when hips drop.","safe":"Look at the floor, neck long.","o":["High Plank (on hands)","Plank on Knees","Dead Bug"],"vid":"HAfPYPN60As"},{"n":"HIIT Block 1: Jump Squat + Mountain Climber","s":8,"r":"20 sec work, 10 sec rest (switch move each round)","rest":"1 min","how":"Round 1 jump squats, round 2 mountain climbers, and so on for 8 rounds. Land soft on jumps.","safe":"Mountain climber: hands under shoulders, neck long.","o":["Bodyweight Squat (fast, no jump)","Step Back Lunge","Slow Mountain Climber"],"q":"Jump Squat + Mountain Climber female trainer"},{"n":"HIIT Block 2: Modified Burpee + Skater Hop","s":8,"r":"20 sec work, 10 sec rest (switch move each round)","rest":"1 min","how":"Burpee: squat, hands down, step or jump feet back to plank, back in, stand up. No push up needed. Skater: hop side to side on one leg.","safe":"Step back instead of jumping if shoulders feel the load.","o":["Step Back Burpee","Lateral Shuffle","Squat Thrust"],"vid":"iUL2tndomms"},{"n":"HIIT Block 3: High Knees + Glute Bridge","s":8,"r":"20 sec work, 10 sec rest (switch move each round)","rest":"1 min","how":"High knees: run on the spot, knees to hip height. Glute bridge: fast, squeeze at the top.","safe":"Head stays on floor during bridges.","o":["Marching High Knees","Bodyweight Reverse Lunge","Single Leg Glute Bridge"],"q":"High Knees + Glute Bridge female trainer"},{"n":"HIIT Block 4: Kettlebell Swing + Jumping Jacks","s":8,"r":"20 sec work, 10 sec rest (switch move each round)","rest":"Then cool down","how":"Use a lighter kettlebell than in the strength part. Jacks: arms out to the side only if overhead hurts.","safe":"Jumping jacks with arms to shoulder height only if overhead hurts.","o":["Dumbbell Swing","Step Jacks (no jump)","Fast Feet"],"vid":"mIZHOz1pUK8"}]},{"k":"Day 4 Lower Glutes","title":"Day 4: Lower Body (Glutes, Hamstrings) + Easy Cardio","note":"About 85 min. Focus on feeling the glutes and back of thighs work.","ex":[{"n":"Dumbbell Romanian Deadlift","s":4,"r":"8 to 10","rest":"2 min","how":"Soft knees, push hips back, dumbbells slide down the thighs to mid shin, back flat. Stand up by squeezing the glutes.","safe":"Chin tucked, look at the floor about 2 m ahead, not at the mirror.","o":["Barbell Romanian Deadlift","Cable Pull Through","Single Leg Romanian Deadlift"],"vid":"08StUopZee8"},{"n":"Hip Thrust","s":4,"r":"10","rest":"90 sec","how":"Upper back on a bench just under the shoulder blades, bar on hips with a pad. Drive hips up till the body is flat, squeeze 2 sec, chin tucked.","safe":"Bench edge sits under the shoulder blades, never under the neck.","o":["Hip Thrust Machine","Smith Machine Hip Thrust","Single Leg Glute Bridge"],"vid":"Zg2dnsaU6Q8"},{"n":"Leg Curl (seated or lying)","s":3,"r":"12","rest":"60 sec","how":"Pad just above the heels. Curl hard, lower in 3 sec. Hips stay down on the seat.","safe":"Seated version is better for the neck. If lying, rest the forehead down and do not lift the head.","o":["Stability Ball Hamstring Curl","Slider Hamstring Curl","Assisted Nordic Curl"],"vid":"Y-MBx5qmTk8"},{"n":"Cable Glute Kickback","s":3,"r":"12 each leg","rest":"45 sec","how":"Ankle strap on. Lean forward a little, kick the leg back and slightly out, squeeze the glute. Do not arch the lower back.","safe":"Hold the machine lightly, shoulders relaxed.","o":["Glute Kickback Machine","Band Kickback","Donkey Kick (bodyweight)"],"vid":"A9aN_L4vexk"},{"n":"Hip Abduction Machine","s":3,"r":"15 to 20","rest":"45 sec","how":"Lean slightly forward, push knees out, hold 1 sec, come back slow.","safe":"No neck load.","o":["Banded Lateral Walk","Cable Hip Abduction","Side Lying Leg Raise"],"vid":"Vgk0dl5D1yA"},{"n":"45 Degree Back Extension (glute focus)","s":3,"r":"12","rest":"60 sec","how":"Pad at the hip bone. Lower down, then rise using the glutes, stop when the body is straight. Hold a plate at the chest when it gets easy.","safe":"Arms crossed on the chest, never hands behind the head.","o":["Bird Dog","Reverse Hyper on Bench","Glute Bridge"],"vid":"S1_eZIIZlIc"},{"n":"Side Plank","s":3,"r":"20 to 30 sec each side","rest":"30 sec","how":"Elbow under shoulder, body straight, hips high. Easier: knees bent.","safe":"Head in line with the body, do not let it drop.","o":["Side Plank on Knees","Suitcase Carry","Pallof Press"],"vid":"f6EaOXCOR0c"},{"n":"Cardio: Stair Climber","s":1,"r":"12 to 15 min","rest":"None","how":"Easy to medium pace. She should be able to talk in short sentences.","safe":"Stand tall, light hands on rails.","o":["Incline Treadmill Walk","Easy Cycling","Cross Trainer"],"q":"Stair Climber female trainer"}]},{"k":"Day 5 Upper Push","title":"Day 5: Upper Body Push (Chest, Shoulders, Triceps) + Rowing HIIT","note":"About 85 min. Shoulder friendly pushing: neutral grip, no heavy overhead work. Stop any move that sends pain to the neck or down the arm.","ex":[{"n":"Push Up (progression)","s":3,"r":"As many as possible, stop 2 reps before failure","rest":"90 sec","how":"Use the level from Day 3 (bench, lower bench, floor). Write the level and reps in the Weekly Log.","safe":"Head in line with body. Hands a little wider than shoulders.","o":["Incline Push Up on Smith Machine","Knee Push Up","Eccentric Push Up (lower in 4 sec)"],"vid":"9r9SOU3INqI"},{"n":"Dumbbell Bench Press (neutral grip)","s":4,"r":"8 to 10","rest":"2 min","how":"Palms face each other, elbows at 45 degrees. Lower to chest level, press up.","safe":"Neutral grip is easier on the shoulder. Head stays on the bench.","o":["Machine Chest Press","Dumbbell Floor Press","Low Incline Dumbbell Press"],"vid":"hESl_MlbbPs"},{"n":"Landmine Press","s":3,"r":"10 each arm","rest":"75 sec","how":"Bar end in a landmine or a corner. Hold the end at the shoulder, press up and forward. Ribs down, glutes tight.","safe":"Safer than straight overhead press for the neck. Never do behind the neck press or upright row.","o":["Machine Shoulder Press (light, neutral grip)","Seated Dumbbell Shoulder Press (neutral grip, only if pain free)","Half Kneeling Band Press"],"vid":"zxRisSI7fzc"},{"n":"Cable Lateral Raise","s":3,"r":"12 to 15","rest":"45 sec","how":"Light weight. Lift the arm out to the side to shoulder height, lead with the elbow. Slow down.","safe":"Do not go above shoulder height and do not shrug.","o":["Dumbbell Lateral Raise","Machine Lateral Raise","Band Lateral Raise"],"vid":"J7TEHXMG-8E"},{"n":"Cable Chest Fly","s":3,"r":"12","rest":"60 sec","how":"Cables at shoulder height, slight bend in elbows, bring hands together like hugging a big tree, squeeze.","safe":"Do not stretch too far back if the shoulder pinches.","o":["Pec Deck Machine","Dumbbell Fly (flat bench)","Band Chest Fly"],"vid":"kZMoJfg53LE"},{"n":"Triceps Rope Pushdown","s":3,"r":"12 to 15","rest":"45 sec","how":"Elbows pinned to the sides, push the rope down and apart, slow up.","safe":"Avoid overhead triceps moves for now, they load the neck and shoulder.","o":["Straight Bar Pushdown","Close Grip Push Up","Dumbbell Triceps Kickback"],"q":"Triceps Rope Pushdown female trainer"},{"n":"Reverse Crunch","s":3,"r":"12","rest":"45 sec","how":"Lie down, knees bent. Roll hips up toward the ribs using lower abs, lower slow.","safe":"Head stays on the floor. No crunches that pull the neck.","o":["Captain's Chair Knee Raise","Dead Bug","Bent Knee Lying Leg Raise"],"q":"Reverse Crunch female trainer"},{"n":"HIIT: Rowing Machine Intervals","s":8,"r":"30 sec hard + 30 sec easy","rest":"2 min easy at end","how":"Push with legs first, then lean back a little, then pull arms to the lower ribs. Return in reverse order.","safe":"Shoulders relaxed, chin neutral, do not shrug at the finish.","o":["Jump Rope Intervals","Stationary Bike Sprints","Jumping Jacks"],"vid":"o5WusahY6gY"}]}],"warm":[{"n":"Easy cardio (bike or walk)","r":"5 min","how":"Easy pace, light sweat. Gets the body warm.","safe":"Sit or stand tall.","q":"Easy cardio (bike or walk) female trainer"},{"n":"Chin Tuck","r":"10 reps, hold 3 sec","how":"Stand tall, slide chin straight back (make a double chin), hold, relax.","safe":"Key move for cervical. Very gentle, no pain.","vid":"g9x96soa_r4"},{"n":"Scapular Wall Slide","r":"10 reps","how":"Back and arms on wall, slide arms up and down slowly, keep ribs down.","safe":"Only go as high as pain free.","vid":"ti_FUZZz_7k"},{"n":"Band Pull Apart","r":"15 reps","how":"Hold light band at chest, pull apart by squeezing shoulder blades, slow back.","safe":"Shoulders down, away from ears.","vid":"dt_zIXMiK6A"},{"n":"Cat Cow","r":"8 slow reps","how":"On hands and knees, round the back up, then let it sink, move with breath.","safe":"Let the head follow the spine gently.","vid":"9be19kZMqm8"},{"n":"Open Book (side lying)","r":"6 each side","how":"Lie on side, knees bent, open top arm back like a book, eyes follow hand.","safe":"Good for upper back stiffness.","q":"Open Book (side lying) female trainer"},{"n":"Glute Bridge","r":"15 reps","how":"Lie on back, knees bent, squeeze glutes and lift hips, hold 1 sec.","safe":"Head stays on floor.","q":"Glute Bridge female trainer"},{"n":"Bodyweight Squat","r":"10 reps","how":"Feet shoulder width, sit down slow, stand up.","safe":"","q":"Bodyweight Squat female trainer"},{"n":"Leg Swings","r":"10 each leg, front and side","how":"Hold support, swing leg front to back, then side to side.","safe":"","q":"Leg Swings female trainer"}],"stretch":[{"n":"Gentle Neck Side Stretch","r":"30 sec each side","how":"Sit tall, tilt ear toward shoulder, other hand holds the chair. No pulling with the hand.","safe":"Stop if it causes tingling in the arm.","vid":"3jpZJPX-oy4"},{"n":"Doorway Chest Stretch","r":"30 sec, 2 times","how":"Forearms on door frame at shoulder height, step forward till chest stretches.","safe":"Arms below shoulder height if shoulder hurts.","vid":"069o76BafTk"},{"n":"Child's Pose with Side Reach","r":"45 sec center, 20 sec each side","how":"Knees wide, sit back on heels, arms long, walk hands to each side.","safe":"Forehead rests on floor or a block.","q":"Child's Pose with Side Reach female trainer"},{"n":"Thread the Needle","r":"30 sec each side","how":"On hands and knees, slide one arm under the body, rest shoulder down.","safe":"Head rests on floor, no weight on the neck.","vid":"YjRBOASo3zM"},{"n":"Half Kneeling Hip Flexor Stretch","r":"30 sec each side","how":"One knee down, squeeze glute of that side, shift hips forward a little.","safe":"","q":"Half Kneeling Hip Flexor Stretch female trainer"},{"n":"Lying Figure 4 Glute Stretch","r":"30 sec each side","how":"Lie on back, ankle on other knee, pull the thigh toward chest.","safe":"Head stays on floor.","q":"Lying Figure 4 Glute Stretch female trainer"},{"n":"Lying Hamstring Stretch with Band","r":"30 sec each side","how":"Lie on back, band on foot, raise straight leg till you feel the back of thigh.","safe":"Head stays on floor.","q":"Lying Hamstring Stretch with Band female trainer"},{"n":"Standing Quad Stretch","r":"30 sec each side","how":"Hold support, pull heel to glute, knees together.","safe":"","q":"Standing Quad Stretch female trainer"},{"n":"Calf Stretch on Wall","r":"30 sec each side","how":"Hands on wall, back leg straight, heel down, lean forward.","safe":"","q":"Calf Stretch on Wall female trainer"},{"n":"Deep Breathing","r":"1 min","how":"Lie down, breathe in 4 sec, hold 4, out 4, hold 4.","safe":"Helps neck and shoulder muscles relax.","q":"Deep Breathing female trainer"}]};
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const KEY="kavyafit_v2";
+const WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const SCHED={1:0,2:1,3:2,4:null,5:3,6:4,0:null}; // weekday -> PLAN.days index
+const iso=d=>{const x=new Date(d);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")};
+const today=()=>iso(new Date());
+const addDays=(s,n)=>{const d=new Date(s+"T12:00:00");d.setDate(d.getDate()+n);return iso(d)};
+const fmt=s=>new Date(s+"T12:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const mondayOf=s=>{const d=new Date(s+"T12:00:00");const k=(d.getDay()+6)%7;d.setDate(d.getDate()-k);return iso(d)};
+
+/* ---------- storage and sync ---------- */
+const API="https://script.google.com/macros/s/AKfycbxFeJ44CxTyoe9x3kIWvo2A8txTDQHUStkQDi7OYB1ylguqNKUlOeErMIcjOPEEm9hl/exec",API_KEY="MmwbOFNRF9l2ZTqZuLfqwgDu";
+let syncText="Sync";
+function seed(){return {v:1,profile:{name:"Kavya"},weights:[],meas:[],photos:[],logs:[],sessions:[],run:null,q:[]}}
+let S=load();
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.v===1){return x}}catch(e){}const s=seed();localStorage.setItem(KEY,JSON.stringify(s));return s}
+function clearStale(){if(S.run&&S.run.d!==today()){S.run=null;save()}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){alert("Storage is full. Delete some old photos.")}}
+function setSync(t){syncText=t;const el=$("#sync");if(el)el.textContent=t}
+async function api(body){
+  const r=body?await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({key:API_KEY,...body})}):await fetch(API+"?key="+API_KEY);
+  return r.json();
+}
+function enqueue(b){S.q=S.q||[];S.q.push(b);save();sync()}
+let syncing=false;
+async function sync(){
+  if(syncing)return;syncing=true;
+  try{
+    setSync("Saving…");
+    while(S.q&&S.q.length){const j=await api(S.q[0]);if(!j.ok)throw new Error(j.error||"failed");S.q.shift();save()}
+    const j=await api();if(!j.ok)throw new Error(j.error||"failed");
+    if(!S.q.length){applyRemote(j.data);save();setSync("Synced ✓");if((location.hash||"#/")==="#/")home()}
+  }catch(e){setSync(navigator.onLine?"Retry sync":"Offline")}
+  finally{syncing=false}
+}
+function applyRemote(d){
+  const n=v=>v===""||v==null?undefined:+v;
+  S.weights=(d.Weights||[]).map(r=>({d:r.date,v:+r.weightKg}));
+  S.meas=(d.Measurements||[]).map(r=>({d:r.date,waist:n(r.waist),hips:n(r.hips),chest:n(r.chest),thigh:n(r.thigh),arm:n(r.arm)}));
+  S.sessions=(d.Sessions||[]).map(r=>({d:r.date,day:r.day,mins:+r.minutes||0,pct:r.percentDone===""?100:+r.percentDone,note:r.note||""}));
+  const g={};(d.Sets||[]).forEach(r=>{const k=r.date+"|"+r.day+"|"+r.exercise;(g[k]=g[k]||{d:r.date,day:r.day,ex:r.exercise,sets:[]}).sets.push({n:+r.setNo,r:+r.reps||0,w:+r.weightKg||0})});
+  S.logs=Object.values(g).map(l=>({...l,sets:l.sets.sort((a,b)=>a.n-b.n).map(x=>({r:x.r,w:x.w}))}));
+  S.photos=(d.Photos||[]).map(r=>({d:r.date,img:r.url}));
+}
+addEventListener("online",()=>sync());
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)sync()});
+
+/* ---------- charts ---------- */
+function line(points,{color="#6d3df0",h=130,unit=""}={}){
+  if(points.length<2) return `<div class="empty">Add at least 2 entries to see the chart.</div>`;
+  const W=320,P=26,vs=points.map(p=>p.y),mn=Math.min(...vs),mx=Math.max(...vs),r=(mx-mn)||1;
+  const X=i=>P+i*(W-2*P)/(points.length-1),Y=v=>h-18-(v-mn)/r*(h-42);
+  const d=points.map((p,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(p.y).toFixed(1)).join(" ");
+  const dots=points.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.y)}" r="3.5" fill="${color}"/>`).join("");
+  const lab=`<text x="${X(0)}" y="${Y(points[0].y)-8}" font-size="11" fill="#6f6888" text-anchor="start">${points[0].y}${unit}</text><text x="${X(points.length-1)}" y="${Y(points[points.length-1].y)-8}" font-size="11" fill="#1c1530" font-weight="700" text-anchor="end">${points[points.length-1].y}${unit}</text>`;
+  const xl=`<text x="${X(0)}" y="${h-3}" font-size="10" fill="#6f6888">${fmt(points[0].x)}</text><text x="${X(points.length-1)}" y="${h-3}" font-size="10" fill="#6f6888" text-anchor="end">${fmt(points[points.length-1].x)}</text>`;
+  return `<svg viewBox="0 0 ${W} ${h}" width="100%"><path d="${d}" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${dots}${lab}${xl}</svg>`;
+}
+
+/* ---------- router ---------- */
+const NAV=[["#/","🏠","Home"],["#/workout","🏋️","Workout"],["#/log","➕","Log"],["#/plan","📅","Plan"]];
+function route(){
+  clearStale();
+  const h=location.hash||"#/";const p=h.split("/")[1]||"";
+  $("#nav").innerHTML=NAV.map(([href,ic,l])=>`<a href="${href}" class="${(href==="#/"?p==="":("#/"+p)===href||(p==="run"&&href==="#/workout"))?"on":""}"><i>${ic}</i>${l}</a>`).join("");
+  const v={"":home,workout,run,log,plan}[p]||home;
+  $("#timer").innerHTML=p==="run"?timerHtml():"";
+  v();window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+
+
+/* ---------- week status ---------- */
+let weekOff=0;
+function inProgress(){return !!(S.run&&S.run.d===today())}
+function selDayToday(){const i=SCHED[new Date().getDay()];return i!==null?i:nextTrainingIdx()}
+function dayStatus(d){
+  const s=S.sessions.find(x=>x.d===d),ti=SCHED[new Date(d+"T12:00:00").getDay()],lab=ti!==null?"Day "+(ti+1):"Rest";
+  if(s){const p=s.pct==null?100:s.pct;return{st:p>=80?"done":"part",lab}}
+  if(ti===null)return{st:"rest",lab}
+  if(d<today())return{st:"miss",lab};
+  return{st:"todo",lab};
+}
+function weekCard(){
+  const mon=addDays(mondayOf(today()),weekOff*7),t=today();
+  const cells=[0,1,2,3,4,5,6].map(i=>{const d=addDays(mon,i),x=dayStatus(d),wd=new Date(d+"T12:00:00").getDay();
+    const sym={done:"✓",part:"½",miss:"✕",rest:"·",todo:"○"}[x.st];
+    return `<div class="wd ${x.st} ${d===t?"today":""}">${WD[wd]}<b>${sym}</b><small>${x.lab}</small></div>`}).join("");
+  const days=[0,1,2,3,4,5,6].map(i=>dayStatus(addDays(mon,i)));
+  const nd=days.filter(x=>x.st==="done").length,np=days.filter(x=>x.st==="part").length,nm=days.filter(x=>x.st==="miss").length;
+  const title=weekOff===0?"This week":weekOff===-1?"Last week":fmt(mon)+" week";
+  return `<div class="card"><div class="row sp"><button class="del" style="color:var(--pri)" onclick="weekOff--;home()">‹</button><h2 style="margin:0">${title}</h2><button class="del" style="color:var(--pri);${weekOff===0?"opacity:.25":""}" ${weekOff===0?"disabled":""} onclick="weekOff++;home()">›</button></div>
+  <div class="sub" style="text-align:center;margin:2px 0 10px">${fmt(mon)} to ${fmt(addDays(mon,6))}</div><div class="week">${cells}</div>
+  <div class="legend"><span><i class="lg done"></i>Complete ${nd}</span><span><i class="lg part"></i>Partial ${np}</span><span><i class="lg miss"></i>Missed ${nm}</span></div></div>`;
+}
+
+
+function heroHtml(){
+  const ip=inProgress(),di=ip?S.run.day:selDayToday(),d=PLAN.days[di],rest=!ip&&todayIdx()===null,st=buildSteps(di);
+  const meta=ip?`Step ${Math.min(S.run.i+1,st.length)} of ${st.length}`:rest?"Rest day today. Next workout:":`${d.ex.length} exercises · about 85 min`;
+  const date=new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"short"});
+  const title=d.title.replace(/ \(.*?\)/,"").split(" + ")[0];
+  const pill=(at,ic,t)=>`<button class="hpill" onclick="jumpTo(${di},'${at}')">${ic} ${t}</button>`;
+  return `<div class="hero"><div class="sub">${date}</div><h2 style="color:#fff;margin:2px 0">${esc(title)}</h2><div class="sub">${meta}</div>
+  <button class="btn" onclick="${ip?"location.hash='#/run'":`startRun(${di},'begin')`}">${ip?"Resume workout":"Start today's workout"}</button>
+  <div class="sub" style="margin:14px 0 8px">Or jump to</div><div class="chips">${pill("weights","🏋️","Weights")}${pill("cardio","🔥","Cardio")}${pill("cool","🧘","Cool down")}</div></div>`;
+}
+function jumpTo(di,at){
+  if(inProgress()){S.run.i=Math.max(0,startIdx(buildSteps(S.run.day))[at]);save();location.hash="#/run"}
+  else startRun(di,at);
+}
+
+/* ---------- HOME ---------- */
+function home(){
+  const t=today(),mon=mondayOf(t);
+  const wsorted=[...S.weights].sort((a,b)=>a.d<b.d?-1:1);
+  const first=wsorted[0],last=wsorted[wsorted.length-1];
+  const diff=first&&last?(last.v-first.v):0;
+  const ms=[...S.meas].sort((a,b)=>a.d<b.d?-1:1),m0=ms[0],m1=ms[ms.length-1];
+  const mrow=(k,l)=>{if(!m0||!m1||m0[k]==null||m1[k]==null)return `<tr><td>${l}</td><td>–</td><td>–</td><td></td></tr>`;const dv=+(m1[k]-m0[k]).toFixed(1);return `<tr><td>${l}</td><td>${m0[k]}</td><td><b>${m1[k]}</b></td><td class="${dv<=0&&k!=="arm"?"up":dv>0&&k==="arm"?"up":"bad"}">${dv>0?"+":""}${dv}</td></tr>`};
+  const exNames=[...new Set(S.logs.filter(l=>l.sets.some(x=>+x.w>0)).map(l=>l.ex))];
+  const sel=localStorage.getItem("kf_sel")||exNames[0]||"";
+  const lh=S.logs.filter(l=>l.ex===sel).sort((a,b)=>a.d<b.d?-1:1).map(l=>({x:l.d,y:Math.max(...l.sets.map(s=>+s.w||0))}));
+  const recent=[...S.sessions].sort((a,b)=>a.d<b.d?1:-1).slice(0,4).map(s=>{
+    const ex=S.logs.filter(l=>l.d===s.d&&l.day===s.day).map(l=>`${esc(l.ex.replace(/ \(.*\)/,""))} ${Math.max(...l.sets.map(x=>+x.w||0))}kg`).slice(0,3).join(", ");
+    return `<div style="padding:8px 0;border-bottom:1px solid var(--line)"><div class="row sp"><b>${fmt(s.d)} · ${esc(s.day.replace(/^Day \d /,""))}</b><span class="pill">${s.mins} min</span></div><div class="sub">${ex||"No lifts logged"}</div></div>`}).join("")||`<div class="empty">No workouts yet.</div>`;
+  const photos=[...S.photos].sort((a,b)=>a.d<b.d?-1:1).map(p=>`<div><img src="${p.img}" alt=""><span>${fmt(p.d)}</span></div>`).join("")||`<div class="empty" style="grid-column:1/4">No photos yet.</div>`;
+  const photoDue=!S.photos.some(p=>p.d>=mon);
+  $("#app").innerHTML=`
+  <div class="top"><div><h1>Hi ${esc(S.profile.name)} 👋</h1><div class="sub">${new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"})}</div></div><button class="btn sec sm" id="sync" onclick="sync()">${syncText}</button></div>
+  ${S.weights.length?"":`<div class="note">Welcome! Add your first weight in the Log tab to start your progress charts.</div>`}
+  ${heroHtml()}
+  ${weekCard()}
+  <div class="card"><div class="row sp"><h2 style="margin:0">Weight</h2><button class="btn sec sm" onclick="location.hash='#/log'">+ Add</button></div>
+    <div class="grid2" style="margin:10px 0"><div class="stat"><b>${last?last.v:"–"} kg</b><span>Now</span></div><div class="stat"><b class="${diff<=0?"up":"bad"}">${diff>0?"+":""}${diff.toFixed(1)} kg</b><span>Since start</span></div></div>
+    ${line(wsorted.map(w=>({x:w.d,y:w.v})),{unit:""})}</div>
+  <div class="card"><div class="row sp"><h2 style="margin:0">Measurements (cm)</h2><button class="btn sec sm" onclick="location.hash='#/log'">+ Add</button></div>
+    <table style="margin-top:8px"><tr><th></th><th>Start</th><th>Now</th><th>Change</th></tr>${mrow("waist","Waist")}${mrow("hips","Hips")}${mrow("chest","Chest")}${mrow("thigh","Thigh")}${mrow("arm","Arm")}</table></div>
+  <div class="card"><h2>Weight lifted</h2><select onchange="localStorage.setItem('kf_sel',this.value);home()">${exNames.map(n=>`<option ${n===sel?"selected":""}>${esc(n)}</option>`).join("")}</select>
+    <div style="margin-top:8px">${line(lh,{color:"#16a34a",unit:"kg"})}</div><div class="sub">Heaviest set in each session</div></div>
+  <div class="card"><h2>Recent workouts</h2>${recent}</div>
+  <div class="card"><div class="row sp"><h2 style="margin:0">Weekly photos</h2><label class="btn sec sm" style="margin:0;display:inline-block;color:var(--pri)">+ Photo<input type="file" accept="image/*" hidden onchange="addPhoto(this)"></label></div>
+    ${photoDue?`<div class="note">Photo for this week is not added yet.</div>`:""}<div class="photos" style="margin-top:8px">${photos}</div></div>`;
+}
+
+/* ---------- photo ---------- */
+function addPhoto(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),k=Math.min(1,600/Math.max(im.width,im.height));c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);const url=c.toDataURL("image/jpeg",.7);S.photos.push({d:today(),img:url});enqueue({action:"photo",d:today(),b64:url.split(",")[1]});route()};im.src=r.result};r.readAsDataURL(f)}
+
+/* ---------- LOG ---------- */
+function log(){
+  const wl=[...S.weights].sort((a,b)=>a.d<b.d?1:-1).slice(0,6).map(w=>`<div class="row sp" style="padding:6px 0;border-bottom:1px solid var(--line)"><span>${fmt(w.d)}</span><b>${w.v} kg</b><button class="del" onclick="delW('${w.d}')">✕</button></div>`).join("");
+  $("#app").innerHTML=`<div class="top"><h1>Log</h1></div>
+  <div class="card"><h2>Weight</h2><div class="grid2"><div><label>Date</label><input id="wd" type="date" value="${today()}"></div><div><label>Weight (kg)</label><input id="wv" type="number" step="0.1" inputmode="decimal" placeholder="e.g. 68.5"></div></div><div style="height:10px"></div><button class="btn" onclick="addW()">Save weight</button><div style="margin-top:8px">${wl}</div></div>
+  <div class="card"><h2>Measurements (cm)</h2><label>Date</label><input id="md" type="date" value="${today()}">
+  <div class="grid2">${[["waist","Waist"],["hips","Hips"],["chest","Chest"],["thigh","Thigh"],["arm","Arm"]].map(([k,l])=>`<div><label>${l}</label><input id="m_${k}" type="number" step="0.1" inputmode="decimal"></div>`).join("")}</div><div style="height:10px"></div><button class="btn" onclick="addM()">Save measurements</button></div>
+  <div class="card"><h2>Weekly photo</h2><p class="sub">Same place, same light, once a week.</p><label class="btn" style="margin:0;text-align:center;display:block">Take or choose photo<input type="file" accept="image/*" hidden onchange="addPhoto(this)"></label></div>`;
+}
+function addW(){const v=parseFloat($("#wv").value);if(!v){alert("Enter weight");return}const d=$("#wd").value||today();S.weights=S.weights.filter(w=>w.d!==d);S.weights.push({d,v});enqueue({action:"weight",d,v});location.hash="#/";route()}
+function delW(d){S.weights=S.weights.filter(w=>w.d!==d);enqueue({action:"delWeight",d});log()}
+function addM(){const o={d:$("#md").value||today()};let any=false;["waist","hips","chest","thigh","arm"].forEach(k=>{const v=parseFloat($("#m_"+k).value);if(v){o[k]=v;any=true}});if(!any){alert("Enter at least one value");return}const prev=[...S.meas].sort((a,b)=>a.d<b.d?-1:1).pop()||{};["waist","hips","chest","thigh","arm"].forEach(k=>{if(o[k]==null)o[k]=prev[k]});S.meas=S.meas.filter(m=>m.d!==o.d);S.meas.push(o);enqueue({action:"measure",...o});location.hash="#/";route()}
+
+/* ---------- PLAN ---------- */
+function plan(){
+  const rows=[1,2,3,4,5,6,0].map(w=>{const i=SCHED[w];return `<div class="row sp" style="padding:10px 0;border-bottom:1px solid var(--line)"><div><b>${["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][w]}</b><div class="sub">${i===null?"Rest. Easy walk, light stretching":esc(PLAN.days[i].title)}</div></div>${i===null?"":`<button class="btn sec sm" onclick="pickDay(${i})">Open</button>`}</div>`}).join("");
+  $("#app").innerHTML=`<div class="top"><h1>Weekly plan</h1></div><div class="card">${rows}</div>
+  <div class="card"><h3>Rules for her neck and shoulder</h3><div class="how">Keep the chin tucked. No bar on the back of the neck. No heavy shrugs or upright rows. Stop any move that gives tingling in the arm.</div></div>`;
+}
+
+/* ---------- WORKOUT START PAGE ---------- */
+function todayIdx(){return SCHED[new Date().getDay()]}
+function nextTrainingIdx(){const d=new Date().getDay();for(let k=0;k<7;k++){const i=SCHED[(d+k)%7];if(i!==null)return i}return 0}
+function selDay(){const v=sessionStorage.getItem("kf_day");return v!==null?+v:nextTrainingIdx()}
+function pickDay(i){sessionStorage.setItem("kf_day",i);closePick();if((location.hash||"#/")==="#/workout")workout();else location.hash="#/workout"}
+function openPick(){const di=selDay();$("#modal").innerHTML=`<div class="modal" onclick="if(event.target===this)closePick()"><div class="sheet"><div class="row sp"><h3 style="margin:0">Choose a routine</h3><button class="del" onclick="closePick()">✕</button></div>${PLAN.days.map((x,i)=>`<button class="pickrow ${i===di?"on":""}" onclick="pickDay(${i})"><span><b>${esc(x.k.split(" ").slice(0,2).join(" "))}</b><br><span class="sub">${esc(x.title.replace(/^Day \d: /,""))}</span></span>${i===di?"<b style='color:var(--pri)'>✓</b>":""}</button>`).join("")}</div></div>`}
+function closePick(){const m=$("#modal");if(m)m.innerHTML=""}
+const isTimed=n=>/^HIIT|^Cardio/.test(n);
+function startIdx(st){return{begin:0,weights:st.findIndex(s=>s.sec==="str"&&!isTimed(s.n)),cardio:st.findIndex(s=>s.sec==="str"&&isTimed(s.n)),cool:st.findIndex(s=>s.sec==="stt")}}
+function startRun(di,at){
+  const st=buildSteps(di),ix=startIdx(st)[at];
+  if(S.run&&S.run.d===today()&&!confirm("A session is already in progress. Start a new one?"))return;
+  S.run={d:today(),day:di,i:Math.max(0,ix),start:Math.max(0,ix),data:{},started:Date.now(),only:null};save();location.hash="#/run";
+}
+function workout(){
+  const di=selDay(),d=PLAN.days[di],ti=todayIdx(),st=buildSteps(di),ix=startIdx(st),ip=inProgress();
+  const dateStr=new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  const nStr=st.filter(s=>s.sec==="str"&&!isTimed(s.n)).length,cardio=st[ix.cardio];
+  const tile=(at,ic,t,sub)=>`<button class="tile" onclick="startRun(${di},'${at}')"><span class="oi">${ic}</span><b>${t}</b><span class="sub">${sub}</span></button>`;
+  $("#app").innerHTML=`<div class="top"><div><div class="sub">${dateStr}</div><h1>Workout</h1></div></div>
+  <div class="hero"><div class="sub">${ip?"Workout in progress":ti===di?"Today's workout":"Selected workout"}</div><h2 style="color:#fff;margin:4px 0 2px">${esc(ip?PLAN.days[S.run.day].title:d.title)}</h2><div class="sub">${d.ex.length} exercises · about 85 min</div>
+  ${ip?"":`<button class="lnk" onclick="openPick()">Choose another routine</button>`}
+  <button class="btn" style="margin-top:${ip?12:6}px" onclick="${ip?"location.hash='#/run'":`startRun(${di},'begin')`}">${ip?"Resume workout":"Start workout"}</button></div>
+  ${ti===null&&!ip?`<div class="note">Today is a rest day. Showing the next workout. You can still train today.</div>`:""}
+  <h3 style="margin:16px 2px 0">Or start from</h3>
+  <div class="tiles">${tile("weights","🏋️","Weight training",nStr+" exercises")}${tile("cardio","🔥","Cardio",cardio?esc(cardio.n.replace(/^(HIIT|Cardio): /,"")):"Cardio part")}${tile("cool","🧘","Cool down",PLAN.stretch.length+" stretches")}</div>`;
+}
+
+/* ---------- RUNNER ---------- */
+function buildSteps(di,only){
+  const d=PLAN.days[di],st=[];
+  if(only!=="stretch"){PLAN.warm.forEach(w=>st.push({sec:"warm",...w}));d.ex.forEach(e=>st.push({sec:"str",...e}))}
+  PLAN.stretch.forEach(w=>st.push({sec:"stt",...w}));
+  return st;
+}
+function endEarly(){if(confirm("End the workout here? Your progress so far will be saved as partial.")){S.run.i=buildSteps(S.run.day,S.run.only).length;save();stopTimer();run()}}
+function quitRun(){if(confirm("Discard this session?")){S.run=null;save();stopTimer();location.hash="#/"}}
+function lastW(name){const l=[...S.logs].filter(x=>x.ex===name).sort((a,b)=>a.d<b.d?1:-1)[0];return l?l.sets[0].w:""}
+const secLabel={warm:["Warm up","warm"],str:["Strength","str"],stt:["Stretch","stt"]};
+function restSecs(s){const m=String(s||"").match(/(\d+)\s*(sec|min)/);return m?(m[2]==="min"?+m[1]*60:+m[1]):60}
+function run(){
+  if(!S.run){location.hash="#/workout";return}
+  const st=buildSteps(S.run.day,S.run.only),i=S.run.i;
+  if(i>=st.length){return finish(st)}
+  const s=st[i],key="s"+i,dat=S.run.data[key]=S.run.data[key]||{};
+  if((s.sec==="str"||s.sec==="warm")&&!(s.sec==="str"&&isTimed(s.n))&&!dat.sets){const n=s.s||(s.sec==="warm"?1:3),nm=dat.name||s.n,g=goalFor(nm,s.r);dat.sets=Array.from({length:n},()=>({r:String(g.r),w:String(g.w),ok:false}));dat.name=nm;dat.sec=s.sec}
+  const [lab,cls]=secLabel[s.sec];
+  const origin=location.protocol.startsWith("http")?"&origin="+encodeURIComponent(location.origin):"";
+  const isFile=location.protocol==="file:";
+  const vid=s.vid?(isFile?`<a class="vid" href="https://www.youtube.com/watch?v=${s.vid}" target="_blank" rel="noopener" style="display:block"><img src="https://img.youtube.com/vi/${s.vid}/hqdefault.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.35);color:#fff;font-weight:700">▶ Tap to watch on YouTube</span></a><div class="sub">Inside video play works once the app is on GitHub Pages.</div>`
+   :`<div class="vid"><iframe id="yt" src="https://www.youtube.com/embed/${s.vid}?enablejsapi=1&rel=0&playsinline=1&modestbranding=1${origin}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+    <div class="grid2"><button class="btn" onclick="ytCmd('playVideo')">▶ Play</button><button class="btn sec" onclick="ytCmd('pauseVideo')">⏸ Pause</button></div>
+    <div class="sub" style="margin-top:6px">Video not playing? <a href="https://www.youtube.com/watch?v=${s.vid}" target="_blank" rel="noopener">Open it in YouTube</a></div>`)
+   :`<div class="vid" style="background:#1f1147;display:flex"><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;gap:10px;padding:16px;text-align:center"><div>No fixed video for this move yet</div><a class="btn" style="width:auto;text-decoration:none;background:#fff;color:var(--pri)" href="https://www.youtube.com/results?search_query=${encodeURIComponent((dat.name||s.n)+" female trainer")}" target="_blank" rel="noopener">Find a video on YouTube</a></div></div>`;
+  const opts=s.o?`<div style="margin-top:12px"><h3>Machine busy? Pick one</h3><div class="chips">${s.o.map(o=>`<button class="chip ${dat.name===o?"on":""}" onclick="swap('${key}',${JSON.stringify(o).replace(/"/g,"&quot;")})">${esc(o)}</button>`).join("")}${dat.name&&dat.name!==s.n?`<button class="chip" onclick="swap('${key}',null)">Back to original</button>`:""}</div>${dat.name&&dat.name!==s.n?`<div class="sub" style="margin-top:6px">Doing: <b>${esc(dat.name)}</b>. <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(dat.name+" female trainer")}" target="_blank" rel="noopener">Watch how</a></div>`:""}</div>`:"";
+  let logger="";
+  const lname=dat.name||s.n,g=goalFor(lname,s.r);
+  const sugHtml=g.first?`<div class="goal"><b>First time on this one.</b> Start light. Your numbers are saved and next week you will see a goal here.</div>`:`<div class="goal"><div class="sub">Last time · ${fmt(g.d)}: ${g.txt}</div><div style="margin-top:4px">🎯 <b>Today's goal: ${g.r} reps${g.w!==""?" at "+g.w+" kg":""}</b></div><div class="sub">${g.why}</div></div>`;
+  if(s.sec==="str"&&isTimed(s.n)){logger=`<div class="card"><h3>Done?</h3><label>Rounds or minutes done (optional)</label><input type="number" inputmode="numeric" value="${dat.rounds||""}" oninput="S.run.data['${key}'].rounds=this.value;save()"></div>`}
+  else if(s.sec==="str"||s.sec==="warm"){
+    const rest=s.sec==="str"?restSecs(s.rest):0;
+    logger=`<div class="card"><div class="row sp"><h3 style="margin:0">${s.sec==="warm"?"Log your set":"Log your sets"}</h3>${s.sec==="str"?`<span class="pill">Rest ${esc(s.rest)}</span>`:""}</div>${sugHtml}
+      <div class="setrow" style="margin-top:8px"><span></span><span class="pill" style="text-align:center">${s.sec==="warm"?"Reps or time":"Reps ("+esc(s.r)+")"}</span><span class="pill" style="text-align:center">Weight kg</span><span></span></div>
+      ${dat.sets.map((x,k)=>`<div class="setrow"><div class="n">${k+1}</div><input type="number" inputmode="decimal" value="${x.r}" placeholder="${esc((s.r.match(/\d+/)||[""])[0])}" oninput="setV('${key}',${k},'r',this.value)" onfocus="this.select()"><input type="number" inputmode="decimal" step="0.5" value="${x.w}" placeholder="${s.sec==="warm"?"none":"kg"}" oninput="setV('${key}',${k},'w',this.value)" onfocus="this.select()"><button class="tick ${x.ok?"on":""}" onclick="tickSet('${key}',${k},${rest},this)">✓</button></div>`).join("")}
+      <button class="btn ghost" onclick="addSet('${key}')">+ Add a set</button></div>`;
+  }
+  const target=s.sec==="str"?`${s.s} sets · ${esc(s.r)} reps · rest ${esc(s.rest)}`:esc(s.r);
+  $("#app").innerHTML=`<div class="stepbar"><div class="row sp"><span class="tag ${cls}">${lab}</span><span class="pill">Step ${i+1} of ${st.length}</span><span><button class="del" style="font-size:14px;color:var(--mut)" onclick="complete(${st.length},true)">Skip</button> <button class="del" style="font-size:14px;color:var(--mut)" onclick="endEarly()">End</button></span></div><div class="prog" style="margin-top:8px"><i style="width:${(i/st.length*100).toFixed(0)}%"></i></div></div>
+  <div class="card"><h1 style="margin-bottom:4px">${esc(dat.name||s.n)}</h1><div class="sub">${target}</div>
+    <div style="margin-top:10px">${vid}</div></div>
+  ${logger}
+  <div class="card"><h3>How to do it</h3><div class="how">${esc(s.how)}</div>
+    ${s.safe?`<div class="note"><b>Neck and shoulder:</b> ${esc(s.safe)}</div>`:""}${opts}</div>
+  <div style="height:96px"></div>
+  <div class="actions"><button class="btn sec" onclick="prev()" ${i===0?"disabled style='opacity:.4'":""}>‹</button><button class="btn ok" onclick="complete(${st.length})">${i===st.length-1?"Finish workout":s.sec==="stt"?"Done, next":"Done, next"}</button></div>`;
+}
+function ytCmd(f){const el=document.getElementById("yt");if(el&&el.contentWindow)el.contentWindow.postMessage(JSON.stringify({event:"command",func:f,args:""}),"*")}
+function swap(k,n){const d=S.run.data[k],st=buildSteps(S.run.day,S.run.only)[+k.slice(1)];d.name=n||st.n;d.sets=null;save();run()}
+function setV(k,i,f,v){S.run.data[k].sets[i][f]=v;saveSoon()}
+let _st;function saveSoon(){clearTimeout(_st);_st=setTimeout(save,400)}
+addEventListener('pagehide',()=>{clearTimeout(_st);save()})
+function addSet(k){const d=S.run.data[k],l=d.sets[d.sets.length-1]||{w:""};d.sets.push({r:"",w:l.w,ok:false});save();run()}
+function tickSet(k,i,secs,el){
+  const d=S.run.data[k],x=d.sets[i];x.ok=!x.ok;
+  if(el)el.classList.toggle("on",x.ok);
+  saveSoon();
+  if(x.ok){cheer(d.name,x);if(secs)startTimer(secs)}
+}
+const CHEERS=["Great, you are going strong! 💪","Nice set. Keep going! 🔥","Strong work. You are doing it! 🌟","That is how it is done! 👏"];
+function cheer(name,x){
+  const l=lastLog(name),w=+x.w||0,r=+x.r||0;let m=CHEERS[Math.floor(Math.random()*CHEERS.length)];
+  if(l){const bw=Math.max(...l.sets.map(y=>+y.w||0)),br=Math.max(...l.sets.filter(y=>(+y.w||0)===bw).map(y=>+y.r||0));
+    if(w>bw)m="New record! You lifted more than last time. 🏆💪";else if(w===bw&&r>br)m="More reps than last time. Great, you are going strong! 🔥"}
+  const t=$("#toast");t.innerHTML=`<div class="toast">${m}</div>`;clearTimeout(window._tt);window._tt=setTimeout(()=>{t.innerHTML=""},2800);
+}
+function lastLog(name){return [...S.logs].filter(x=>x.ex===name&&x.d!==today()).sort((a,b)=>a.d<b.d?1:-1)[0]}
+function goalFor(name,range){
+  const nums=/^\s*\d/.test(String(range))?(String(range).match(/\d+/g)||[]).map(Number):[10],low=nums[0]||10,top=nums[nums.length-1]||low,l=lastLog(name);
+  if(!l)return{r:low,w:"",first:true};
+  const w=Math.max(...l.sets.map(x=>+x.w||0)),reps=Math.max(...l.sets.filter(x=>(+x.w||0)===w).map(x=>+x.r||0)),
+    allTop=l.sets.length&&l.sets.every(x=>(+x.r||0)>=top),
+    txt=l.sets.map(x=>`${+x.r||0}${(+x.w)?" × "+x.w+" kg":" reps"}`).join(", ");
+  let r,tw,why;
+  if(w>0){if(allTop){tw=+(w+(w>=20?2.5:1)).toFixed(1);r=low;why="You hit every rep last time, so the weight goes up."}else{tw=w;r=Math.min(top,reps+1);why="Same weight, one more rep than last time."}}
+  else{tw="";r=reps+1;why="One more rep than last time."}
+  return{r,w:tw,why,txt,d:l.d};
+}
+function prev(){if(S.run.i>0){S.run.i--;save();run()}}
+function complete(n,skip){const k="s"+S.run.i;const d=S.run.data[k]=S.run.data[k]||{};
+  if(!skip&&d.sets){let auto=0;d.sets.forEach(x=>{if(!x.ok){x.ok=true;auto++}});if(auto)cheer(d.name,d.sets[d.sets.length-1])}
+  d.done=!skip;d.skipped=!!skip;S.run.i++;save();stopTimer();run();window.scrollTo(0,0)}
+function finish(st){
+  const mins=Math.max(1,Math.round((Date.now()-S.run.started)/60000)),dn=PLAN.days[S.run.day];
+  let vol=0,cnt=0;Object.entries(S.run.data).forEach(([k,v])=>{if(v.sets&&v.done&&v.sec==="str"){cnt++;v.sets.forEach(s=>{if(s.ok)vol+=(+s.r||0)*(+s.w||0)})}});
+  $("#app").innerHTML=`<div class="top"><h1>Well done! 🎉</h1></div><div class="card"><div class="grid2"><div class="stat"><b>${cnt}</b><span>Exercises done</span></div><div class="stat"><b>${Math.round(vol)} kg</b><span>Total lifted</span></div></div>
+  <label>Session time (minutes)</label><input id="fm" type="number" value="${mins}"><label>Notes (optional)</label><textarea id="fn" rows="2" placeholder="How did it feel?"></textarea><div style="height:10px"></div><button class="btn ok" onclick="saveSession()">Save and go home</button><button class="btn ghost" onclick="quitRun()">Discard this session</button></div>`;
+}
+function saveSession(){
+  const r=S.run,t=today(),dk=PLAN.days[r.day].k,logs=[];
+  if(r.only!=="stretch")Object.values(r.data).forEach(v=>{if(v.sets&&v.done){const sets=v.sets.filter(s=>s.ok).map(s=>({r:+s.r||0,w:+s.w||0}));if(sets.length)logs.push({ex:v.name,sets})}});
+  S.logs=S.logs.filter(l=>!(l.d===t&&l.day===dk));logs.forEach(l=>S.logs.push({d:t,day:dk,...l}));
+  S.sessions=S.sessions.filter(s=>!(s.d===t&&s.day===dk));
+  const tot=Math.max(1,buildSteps(r.day,r.only).length-(r.start||0)),dn2=Object.values(r.data).filter(v=>v.done).length;
+  const ses={d:t,day:dk,mins:+$("#fm").value||60,note:$("#fn").value,pct:Math.min(100,Math.round(dn2/tot*100))};
+  S.sessions.push(ses);
+  S.run=null;enqueue({action:"session",d:t,day:dk,mins:ses.mins,pct:ses.pct,note:ses.note,logs});
+  location.hash="#/";route();
+}
+
+/* ---------- rest timer ---------- */
+let tEnd=0,tInt=null;
+function timerHtml(){if(!tEnd)return"";const s=Math.max(0,Math.ceil((tEnd-Date.now())/1000));return `<div class="timer"><div><div class="pill" style="color:#cbbfff">Rest</div><b>${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}</b></div><div><button onclick="startTimer(30,true)">+30s</button> <button onclick="stopTimer()">Skip</button></div></div>`}
+function startTimer(sec,add){tEnd=add&&tEnd?tEnd+sec*1000:Date.now()+sec*1000;clearInterval(tInt);tInt=setInterval(()=>{if(Date.now()>=tEnd){stopTimer();try{navigator.vibrate&&navigator.vibrate(300)}catch(e){}}else{const el=$("#timer");if(el)el.innerHTML=timerHtml()}},500);$("#timer").innerHTML=timerHtml()}
+function stopTimer(){tEnd=0;clearInterval(tInt);const el=$("#timer");if(el)el.innerHTML=""}
+
+route();sync();
+</script>
+</body>
+</html>
