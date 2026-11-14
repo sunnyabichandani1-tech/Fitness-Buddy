@@ -67,8 +67,28 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{font-size:12px;color
 .opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:#fff;border-radius:16px;padding:14px;margin:8px 0;box-shadow:0 1px 3px rgba(40,20,100,.07);font:inherit;color:var(--ink)}.opt .oi{font-size:26px;width:40px;height:40px;border-radius:12px;background:#ece7ff;display:flex;align-items:center;justify-content:center}.opt b{font-size:16px}.opt .go{font-size:26px;color:var(--mut)}
 .wd small{display:block;font-size:10px;margin-top:2px;color:var(--mut)}
 .wd.done{background:#dcfce7}.wd.done b{color:#166534}.wd.part{background:#fff3d6}.wd.part b{color:#a16207}.wd.miss{background:#fee2e2}.wd.miss b{color:#b91c1c}.wd.todo b{color:#bbb}
-.legend{display:flex;justify-content:center;gap:14px;font-size:12px;color:var(--mut);margin-top:12px}.legend span{display:flex;align-items:center;gap:5px}
-.lg{width:10px;height:10px;border-radius:3px;display:inline-block}.lg.done{background:#16a34a}.lg.part{background:#f59e0b}.lg.miss{background:#dc2626}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px;font-size:12px;font-size:12px;color:var(--mut);margin-top:12px}.legend span{display:flex;align-items:center;gap:5px}
+.lg{width:10px;height:10px;border-radius:3px;display:inline-block}.lg.done{background:#16a34a}.lg.part{background:#f59e0b}.lg.miss{background:#dc2626}.lg.rested{background:#169c8f}
+.wk7{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:12px 0}
+.wl{border-radius:12px;height:44px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:var(--mut);background:#f1eef8;border:0;font-family:inherit;padding:0}
+.wl.done{background:#4aa35a;color:#fff}.wl.part{background:#e0992b;color:#fff}.wl.miss{background:#c0392b;color:#fff}.wl.rested{background:#169c8f;color:#fff}
+.wl.before{background:#faf9fd;color:#cfcade}.wl.rest{background:transparent;color:#b3aec6;font-weight:500}.wl.today{outline:2.5px solid var(--pri);outline-offset:2px}
+.hl{margin-top:14px;font-size:13px;color:#d8ceff}
+.hero .chips.j{margin-top:8px}.hero .chips.j span{flex:1;background:rgba(255,255,255,.18);border-radius:12px;text-align:center;padding:9px 2px;font-size:13px;color:#fff;cursor:pointer}
+.hero .chips.j b{display:block;font-weight:600}.hero .chips.j small{display:block;font-size:11px;color:#d8ceff;margin-top:1px}
+.sl-hd,.sl-row{display:grid;grid-template-columns:22px 1fr 58px 58px;gap:6px;align-items:center}
+.sl-hd{font-size:11px;color:var(--mut);text-align:center;margin:10px 0 6px;white-space:nowrap;padding:0 8px}
+.sl-sn{text-align:center;font-weight:700;font-size:14px}
+.sl-g{background:#efeaff;color:var(--pri);border-radius:12px;padding:15px 2px;text-align:center;font-size:clamp(11px,3.3vw,14px);font-weight:700;white-space:nowrap;overflow:hidden}
+.sl-row input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 2px;font-size:18px;text-align:center;background:#fff;outline:none}
+.sl-row input:focus{border-color:var(--pri)}.sl-row input::placeholder{font-size:13px;color:#aaa6bd}.sl-row input.bad{border-color:#c0392b}
+.sl-act{border:2px solid var(--pri);border-radius:16px;padding:8px 6px;margin:6px 0 10px}
+.sl-err{color:#c0392b;font-size:13px;margin:6px 0 0 28px}
+.sl-dn{display:flex;align-items:center;gap:10px;background:#e3f4e6;color:#1f6b34;border-radius:14px;padding:12px 14px;margin-bottom:8px;font-size:15px}
+.sl-tk{width:22px;height:22px;border-radius:50%;background:#4aa35a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+.sl-dn .ed{margin-left:auto;font-size:13px;color:#1f6b34;text-decoration:underline;background:none;border:0;padding:4px;font-family:inherit}
+.sl-wait{display:flex;justify-content:space-between;border:1.5px dashed var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;font-size:15px;color:var(--mut)}
+.rbtn{width:100%;border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:600;font-family:inherit;margin-top:8px}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0}
 .tile{border:0;background:#fff;border-radius:16px;padding:14px 6px;text-align:center;box-shadow:0 1px 3px rgba(40,20,100,.07);font:inherit;color:var(--ink)}
 .tile .oi{font-size:26px;display:block;margin-bottom:6px}.tile b{font-size:14px;display:block}.tile span.sub{font-size:11px;display:block;margin-top:2px;line-height:1.25}
@@ -107,7 +127,7 @@ const mondayOf=s=>{const d=new Date(s+"T12:00:00");const k=(d.getDay()+6)%7;d.se
 /* ---------- storage and sync ---------- */
 const API="https://script.google.com/macros/s/AKfycbxFeJ44CxTyoe9x3kIWvo2A8txTDQHUStkQDi7OYB1ylguqNKUlOeErMIcjOPEEm9hl/exec";
 let syncText="Sync";
-function seed(){return {v:3,auth:null,profile:{name:""},weights:[],meas:[],photos:[],logs:[],sessions:[],run:null,q:[]}}
+function seed(){return {v:3,auth:null,profile:{name:""},weights:[],meas:[],rests:[],photos:[],logs:[],sessions:[],run:null,q:[]}}
 const phKey=p=>"fitbuddy_photos_"+p;
 function loadPhotos(p){try{return JSON.parse(localStorage.getItem(phKey(p)))||[]}catch(e){return []}}
 let S=load();
@@ -129,7 +149,7 @@ async function sync(){
     setSync("Saving…");
     while(S.q&&S.q.length){const j=await api(S.q[0]);if(!j.ok)throw new Error(j.error||"failed");S.q.shift();save()}
     const j=await api();if(!j.ok)throw new Error(j.error||"failed");
-    if(!S.q.length){S.auth.photos=!!j.photos;applyRemote(j.data);save();setSync("Synced ✓");if((location.hash||"#/")==="#/")home()}
+    if(!S.q.length){S.auth.photos=!!j.photos;if(j.joined)S.auth.joined=j.joined;applyRemote(j.data);save();setSync("Synced ✓");if((location.hash||"#/")==="#/")home()}
   }catch(e){setSync(navigator.onLine?"Retry sync":"Offline")}
   finally{syncing=false}
 }
@@ -137,6 +157,7 @@ function applyRemote(d){
   const n=v=>v===""||v==null?undefined:+v;
   S.weights=(d.Weights||[]).map(r=>({d:r.date,v:+r.weightKg}));
   S.meas=(d.Measurements||[]).map(r=>({d:r.date,waist:n(r.waist),hips:n(r.hips),chest:n(r.chest),thigh:n(r.thigh),arm:n(r.arm)}));
+  S.rests=(d.Rests||[]).map(r=>r.date);
   S.sessions=(d.Sessions||[]).map(r=>({d:r.date,day:r.day,mins:+r.minutes||0,pct:r.percentDone===""?100:+r.percentDone,note:r.note||""}));
   const g={};(d.Sets||[]).forEach(r=>{const k=r.date+"|"+r.day+"|"+r.exercise;(g[k]=g[k]||{d:r.date,day:r.day,ex:r.exercise,sets:[]}).sets.push({n:+r.setNo,r:+r.reps||0,w:+r.weightKg||0})});
   S.logs=Object.values(g).map(l=>({...l,sets:l.sets.sort((a,b)=>a.n-b.n).map(x=>({r:x.r,w:x.w}))}));
@@ -194,7 +215,7 @@ async function doAuth(){
   try{
     const j=await api0({action:su?"signup":"login",phone,pin,name});
     if(!j.ok){authMsg={exists:"This number already has an account. Please log in.",wrong:"Wrong number or PIN.",locked:"Too many tries. Please wait 15 minutes.","bad input":"Please check your details."}[j.error]||"Something went wrong. Try again.";authView();return}
-    S=seed();S.auth={token:j.token,phone,name:j.name,photos:!!j.photos};S.photos=loadPhotos(phone);authMsg="";save();location.hash="#/";route();sync();
+    S=seed();S.auth={token:j.token,phone,name:j.name,photos:!!j.photos,joined:j.joined||today()};S.photos=loadPhotos(phone);authMsg="";save();location.hash="#/";route();sync();
   }catch(e){authMsg="No internet. Please try again.";authView()}
 }
 async function api0(body){const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify(body)});return r.json()}
@@ -205,24 +226,46 @@ function logout(msg){S=seed();save();authMsg=msg||"";authMode="login";location.h
 let weekOff=0;
 function inProgress(){return !!(S.run&&S.run.d===today())}
 function selDayToday(){const i=SCHED[new Date().getDay()];return i!==null?i:nextTrainingIdx()}
+function joinedDate(){
+  if(S.auth&&S.auth.joined)return S.auth.joined;
+  const ds=[...S.sessions.map(x=>x.d),...S.weights.map(x=>x.d)].sort();return ds[0]||today();
+}
+function weekRests(d){const m=mondayOf(d);return (S.rests||[]).filter(x=>mondayOf(x)===m)}
+const MAXR=2,LET=["S","M","T","W","T","F","S"];
 function dayStatus(d){
   const s=S.sessions.find(x=>x.d===d),ti=SCHED[new Date(d+"T12:00:00").getDay()],lab=ti!==null?"Day "+(ti+1):"Rest";
   if(s){const p=s.pct==null?100:s.pct;return{st:p>=80?"done":"part",lab}}
+  if(d<joinedDate())return{st:"before",lab};
   if(ti===null)return{st:"rest",lab}
+  if((S.rests||[]).includes(d))return{st:"rested",lab};
   if(d<today())return{st:"miss",lab};
   return{st:"todo",lab};
 }
 function weekCard(){
   const mon=addDays(mondayOf(today()),weekOff*7),t=today();
   const cells=[0,1,2,3,4,5,6].map(i=>{const d=addDays(mon,i),x=dayStatus(d),wd=new Date(d+"T12:00:00").getDay();
-    const sym={done:"✓",part:"½",miss:"✕",rest:"·",todo:"○"}[x.st];
-    return `<div class="wd ${x.st} ${d===t?"today":""}">${WD[wd]}<b>${sym}</b><small>${x.lab}</small></div>`}).join("");
+    const tap=(x.st==="miss"||x.st==="rested");
+    return `<button class="wl ${x.st} ${d===t?"today":""}" ${tap?`onclick="openRest('${d}')"`:"disabled"} aria-label="${WD[wd]} ${x.st}">${LET[wd]}</button>`}).join("");
   const days=[0,1,2,3,4,5,6].map(i=>dayStatus(addDays(mon,i)));
-  const nd=days.filter(x=>x.st==="done").length,np=days.filter(x=>x.st==="part").length,nm=days.filter(x=>x.st==="miss").length;
+  const nd=days.filter(x=>x.st==="done").length,np=days.filter(x=>x.st==="part").length,nm=days.filter(x=>x.st==="miss").length,nr=days.filter(x=>x.st==="rested").length;
   const title=weekOff===0?"This week":weekOff===-1?"Last week":fmt(mon)+" week";
-  return `<div class="card"><div class="row sp"><button class="del" style="color:var(--pri)" onclick="weekOff--;home()">‹</button><h2 style="margin:0">${title}</h2><button class="del" style="color:var(--pri);${weekOff===0?"opacity:.25":""}" ${weekOff===0?"disabled":""} onclick="weekOff++;home()">›</button></div>
-  <div class="sub" style="text-align:center;margin:2px 0 10px">${fmt(mon)} to ${fmt(addDays(mon,6))}</div><div class="week">${cells}</div>
-  <div class="legend"><span><i class="lg done"></i>Complete ${nd}</span><span><i class="lg part"></i>Partial ${np}</span><span><i class="lg miss"></i>Missed ${nm}</span></div></div>`;
+  const canPrev=addDays(mon,-7)>=mondayOf(joinedDate());
+  const note=nm>0?`<div class="note">${nm===1?"One day was":nm+" days were"} missed. Tap a red day to mark it as a rest day. You can use ${Math.max(0,MAXR-nr)} more this week.</div>`:nr>0?`<div class="note">Rest days used: ${nr} of ${MAXR}. Tap a teal day to undo.</div>`:"";
+  return `<div class="card"><div class="row sp"><button class="del" style="color:var(--pri);${canPrev?"":"opacity:.25"}" ${canPrev?"":"disabled"} onclick="weekOff--;home()">‹</button><div style="text-align:center"><h2 style="margin:0">${title}</h2><div class="sub">${fmt(mon)} to ${fmt(addDays(mon,6))}</div></div><button class="del" style="color:var(--pri);${weekOff===0?"opacity:.25":""}" ${weekOff===0?"disabled":""} onclick="weekOff++;home()">›</button></div>
+  <div class="wk7">${cells}</div>
+  <div class="legend"><span><i class="lg done"></i>Complete ${nd}</span><span><i class="lg part"></i>Partial ${np}</span><span><i class="lg miss"></i>Missed ${nm}</span><span><i class="lg rested"></i>Rest ${nr}/${MAXR}</span></div>${note}</div>`;
+}
+function openRest(d){
+  const r=(S.rests||[]).includes(d),n=weekRests(d).length,nm=WD[new Date(d+"T12:00:00").getDay()];
+  const body=r?`<h3 style="margin:0 0 6px">${nm} is a rest day</h3><p class="sub">Want to change it back to a missed day?</p><button class="rbtn" style="background:#c0392b;color:#fff" onclick="setRest('${d}',false)">Undo rest day</button><button class="rbtn" style="background:var(--bg);color:var(--mut)" onclick="closePick()">Keep it</button>`
+   :n>=MAXR?`<h3 style="margin:0 0 6px">No rest days left</h3><p class="sub">You have used both rest days this week. Undo one first if you want to change it.</p><button class="rbtn" style="background:var(--bg);color:var(--mut)" onclick="closePick()">Got it</button>`
+   :`<h3 style="margin:0 0 6px">Mark ${nm} as a rest day?</h3><p class="sub">It will not count as missed. You can use ${MAXR} rest days a week, ${n} used so far.</p><button class="rbtn" style="background:#169c8f;color:#fff" onclick="setRest('${d}',true)">Mark as rest day</button><button class="rbtn" style="background:var(--bg);color:var(--mut)" onclick="closePick()">Cancel</button>`;
+  $("#modal").innerHTML=`<div class="modal" onclick="if(event.target===this)closePick()"><div class="sheet">${body}</div></div>`;
+}
+function setRest(d,on){
+  S.rests=S.rests||[];
+  if(on){if(weekRests(d).length>=MAXR||S.rests.includes(d)){closePick();return}S.rests.push(d)}else S.rests=S.rests.filter(x=>x!==d);
+  enqueue({action:on?"rest":"unrest",d});closePick();home();
 }
 
 
@@ -234,7 +277,7 @@ function heroHtml(){
   const pill=(at,ic,t)=>`<button class="hpill" onclick="jumpTo(${di},'${at}')">${ic} ${t}</button>`;
   return `<div class="hero"><div class="sub">${date}</div><h2 style="color:#fff;margin:2px 0">${esc(title)}</h2><div class="sub">${meta}</div>
   <button class="btn" onclick="${ip?"location.hash='#/run'":`startRun(${di},'begin')`}">${ip?"Resume workout":"Start today's workout"}</button>
-  <div class="sub" style="margin:14px 0 8px">Or jump to</div><div class="chips">${pill("weights","🏋️","Weights")}${pill("cardio","🔥","Cardio")}${pill("cool","🧘","Cool down")}</div></div>`;
+  <div class="hl">Or jump straight to one part of today's workout</div><div class="chips j"><span onclick="jumpTo(${di},'weights')"><b>Weights</b><small>Strength sets</small></span><span onclick="jumpTo(${di},'cardio')"><b>Cardio</b><small>HIIT and walk</small></span><span onclick="jumpTo(${di},'cool')"><b>Cool down</b><small>Stretching</small></span></div>${(!ip&&!S.sessions.length)?`<div class="sub" style="margin-top:12px;text-align:center">5 workouts a week. Rest on Thu and Sun.</div>`:""}</div>`;
 }
 function jumpTo(di,at){
   if(inProgress()){S.run.i=Math.max(0,startIdx(buildSteps(S.run.day))[at]);save();location.hash="#/run"}
@@ -261,7 +304,7 @@ function home(){
   <div class="top"><div><h1>Hi ${esc(S.auth.name)} 👋</h1><div class="sub">${new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"})}</div></div><div style="display:flex;gap:6px"><button class="btn sec sm" id="sync" onclick="sync()">${syncText}</button><button class="btn sec sm" onclick="if(confirm('Log out of this device?'))logout()">Log out</button></div></div>
   ${S.weights.length?"":`<div class="note">Welcome! Add your first weight in the Log tab to start your progress charts.</div>`}
   ${heroHtml()}
-  ${weekCard()}
+  ${S.sessions.length?weekCard():""}
   <div class="card"><div class="row sp"><h2 style="margin:0">Weight</h2><button class="btn sec sm" onclick="location.hash='#/log'">+ Add</button></div>
     <div class="grid2" style="margin:10px 0"><div class="stat"><b>${last?last.v:"–"} kg</b><span>Now</span></div><div class="stat"><b class="${diff<=0?"up":"bad"}">${diff>0?"+":""}${diff.toFixed(1)} kg</b><span>Since start</span></div></div>
     ${line(wsorted.map(w=>({x:w.d,y:w.v})),{unit:""})}</div>
@@ -342,7 +385,7 @@ function run(){
   const st=buildSteps(S.run.day,S.run.only),i=S.run.i;
   if(i>=st.length){return finish(st)}
   const s=st[i],key="s"+i,dat=S.run.data[key]=S.run.data[key]||{};
-  if((s.sec==="str"||s.sec==="warm")&&!(s.sec==="str"&&isTimed(s.n))&&!dat.sets){const n=s.s||(s.sec==="warm"?1:3),nm=dat.name||s.n,g=goalFor(nm,s.r);dat.sets=Array.from({length:n},()=>({r:String(g.r),w:String(g.w),ok:false}));dat.name=nm;dat.sec=s.sec}
+  if((s.sec==="str"||s.sec==="warm")&&!(s.sec==="str"&&isTimed(s.n))&&!dat.sets){const n=s.s||(s.sec==="warm"?1:3),nm=dat.name||s.n,g=goalFor(nm,s.r);dat.sets=Array.from({length:n},()=>({r:"",w:"",ok:false}));dat.name=nm;dat.sec=s.sec}
   const [lab,cls]=secLabel[s.sec];
   const origin=location.protocol.startsWith("http")?"&origin="+encodeURIComponent(location.origin):"";
   const isFile=location.protocol==="file:";
@@ -358,10 +401,8 @@ function run(){
   if(s.sec==="str"&&isTimed(s.n)){logger=`<div class="card"><h3>Done?</h3><label>Rounds or minutes done (optional)</label><input type="number" inputmode="numeric" value="${dat.rounds||""}" oninput="S.run.data['${key}'].rounds=this.value;save()"></div>`}
   else if(s.sec==="str"||s.sec==="warm"){
     const rest=s.sec==="str"?restSecs(s.rest):0;
-    logger=`<div class="card"><div class="row sp"><h3 style="margin:0">${s.sec==="warm"?"Log your set":"Log your sets"}</h3>${s.sec==="str"?`<span class="pill">Rest ${esc(s.rest)}</span>`:""}</div>${sugHtml}
-      <div class="setrow" style="margin-top:8px"><span></span><span class="pill" style="text-align:center">${s.sec==="warm"?"Reps or time":"Reps ("+esc(s.r)+")"}</span><span class="pill" style="text-align:center">Weight kg</span><span></span></div>
-      ${dat.sets.map((x,k)=>`<div class="setrow"><div class="n">${k+1}</div><input type="number" inputmode="decimal" value="${x.r}" placeholder="${esc((s.r.match(/\d+/)||[""])[0])}" oninput="setV('${key}',${k},'r',this.value)" onfocus="this.select()"><input type="number" inputmode="decimal" step="0.5" value="${x.w}" placeholder="${s.sec==="warm"?"none":"kg"}" oninput="setV('${key}',${k},'w',this.value)" onfocus="this.select()"><button class="tick ${x.ok?"on":""}" onclick="tickSet('${key}',${k},${rest},this)">✓</button></div>`).join("")}
-      <button class="btn ghost" onclick="addSet('${key}')">+ Add a set</button></div>`;
+    logger=`<div class="card"><div class="row sp"><h3 style="margin:0">${s.sec==="warm"?"Log your set":"Log your sets"}</h3>${s.sec==="str"?`<span class="pill">Rest ${restSecs(s.rest)} sec</span>`:""}</div>${g.first?`<div class="goal"><b>First time on this one.</b> Start light. Your numbers are saved and next week you will see a goal here.</div>`:""}<div id="lg"></div></div>`;
+    setTimeout(()=>drawLogger(key,true),0);
   }
   const target=s.sec==="str"?`${s.s} sets · ${esc(s.r)} reps · rest ${esc(s.rest)}`:esc(s.r);
   $("#app").innerHTML=`<div class="stepbar"><div class="row sp"><span class="tag ${cls}">${lab}</span><span class="pill">Step ${i+1} of ${st.length}</span><span><button class="del" style="font-size:14px;color:var(--mut)" onclick="complete(${st.length},true)">Skip</button> <button class="del" style="font-size:14px;color:var(--mut)" onclick="endEarly()">End</button></span></div><div class="prog" style="margin-top:8px"><i style="width:${(i/st.length*100).toFixed(0)}%"></i></div></div>
@@ -375,16 +416,51 @@ function run(){
 }
 function ytCmd(f){const el=document.getElementById("yt");if(el&&el.contentWindow)el.contentWindow.postMessage(JSON.stringify({event:"command",func:f,args:""}),"*")}
 function swap(k,n){const d=S.run.data[k],st=buildSteps(S.run.day,S.run.only)[+k.slice(1)];d.name=n||st.n;d.sets=null;save();run()}
-function setV(k,i,f,v){S.run.data[k].sets[i][f]=v;saveSoon()}
+function curStep(k){return buildSteps(S.run.day,S.run.only)[+k.slice(1)]}
+function setGoal(k){const s=curStep(k),d=S.run.data[k];return goalFor(d.name||s.n,s.r)}
+function goalTxt(g,s){return s&&s.sec==="warm"?String(s.r):g.first||g.w===""?g.r+" reps":g.r+" reps at "+g.w+" kg"}
+function drawLogger(k,focus){
+  const el=document.getElementById("lg");if(!el||!S.run)return;
+  const d=S.run.data[k],s=curStep(k),g=setGoal(k),warm=s.sec==="warm";
+  const act=d.sets.findIndex((x,i)=>!x.ok||d.edit===i);const ai=d.edit!=null?d.edit:d.sets.findIndex(x=>!x.ok);
+  let h=`<div class="sl-hd"><span></span><span>${!warm&&(g.first||g.w==="")?"Goal reps":"Goal"}</span><span>Reps done</span><span>Kg used</span></div>`;
+  d.sets.forEach((x,i)=>{
+    if(i===ai){h+=`<div class="sl-act"><div class="sl-row"><div class="sl-sn">${i+1}</div><div class="sl-g">${goalTxt(g,s)}</div><input id="sr" type="text" inputmode="numeric" autocomplete="off" value="${x.r}" placeholder="reps" oninput="onR('${k}',${i},this)" onkeydown="if(event.key==='Enter')maybeDone('${k}',${i},true)"><input id="sw" type="text" inputmode="decimal" autocomplete="off" value="${x.w}" placeholder="${warm?"none":"kg"}" oninput="onW('${k}',${i},this)" onkeydown="if(event.key==='Enter')maybeDone('${k}',${i},true)"></div><div id="se" class="sl-err"></div></div>`}
+    else if(x.ok){h+=`<div class="sl-dn"><span class="sl-tk">✓</span><span>Set ${i+1}: <b>${+x.r||0} reps</b>${+x.w?` at <b>${x.w} kg</b>`:""}</span><button class="ed" onclick="editSet('${k}',${i})">Edit</button></div>`}
+    else{h+=`<div class="sl-wait"><span>Set ${i+1}</span><span>${goalTxt(g,s)}</span></div>`}
+  });
+  h+=`<button class="btn ghost" onclick="addSet('${k}')">+ Add a set</button>`;
+  el.innerHTML=h;
+  if(focus&&ai>=0){const e=document.getElementById("sr");if(e&&!/Mobi|Android/i.test(navigator.userAgent))e.focus()}
+}
+let _ad;
+function repsOk(v){v=String(v).trim();if(v==="")return false;const n=+v;return Number.isInteger(n)&&n>=1&&n<=50}
+function kgOk(v){v=String(v).trim();if(v==="")return false;const n=+v;return n>=0&&n<=500}
+function onR(k,i,el){
+  const d=S.run.data[k],x=d.sets[i],e=document.getElementById("se");
+  x.r=el.value;saveSoon();
+  const bad=el.value!==""&&!repsOk(el.value);el.classList.toggle("bad",bad);if(e)e.textContent=bad?"Reps can be 1 to 50 only":"";
+  if(!bad&&el.value.length>=2){const w=document.getElementById("sw");if(w)w.focus()}
+  clearTimeout(_ad);_ad=setTimeout(()=>maybeDone(k,i),900);
+}
+function onW(k,i,el){
+  const d=S.run.data[k],x=d.sets[i];x.w=el.value;saveSoon();
+  const bad=el.value!==""&&!kgOk(el.value);el.classList.toggle("bad",bad);
+  clearTimeout(_ad);_ad=setTimeout(()=>maybeDone(k,i),900);
+}
+function maybeDone(k,i,now){
+  clearTimeout(_ad);
+  const d=S.run&&S.run.data[k];if(!d)return;const x=d.sets[i],s=curStep(k),warm=s.sec==="warm";
+  if(!x||!repsOk(x.r)||(!warm&&!kgOk(x.w)))return;
+  if(x.w!==""&&!kgOk(x.w))return;
+  const was=x.ok;x.ok=true;d.edit=null;save();
+  if(!was){cheer(d.name,x);if(s.sec==="str")startTimer(restSecs(s.rest))}
+  drawLogger(k,true);
+}
+function editSet(k,i){const d=S.run.data[k];d.edit=i;d.sets[i].ok=false;drawLogger(k,true)}
 let _st;function saveSoon(){clearTimeout(_st);_st=setTimeout(save,400)}
 addEventListener('pagehide',()=>{clearTimeout(_st);save()})
-function addSet(k){const d=S.run.data[k],l=d.sets[d.sets.length-1]||{w:""};d.sets.push({r:"",w:l.w,ok:false});save();run()}
-function tickSet(k,i,secs,el){
-  const d=S.run.data[k],x=d.sets[i];x.ok=!x.ok;
-  if(el)el.classList.toggle("on",x.ok);
-  saveSoon();
-  if(x.ok){cheer(d.name,x);if(secs)startTimer(secs)}
-}
+function addSet(k){const d=S.run.data[k];d.sets.push({r:"",w:"",ok:false});save();drawLogger(k,true)}
 const CHEERS=["Great, you are going strong! 💪","Nice set. Keep going! 🔥","Strong work. You are doing it! 🌟","That is how it is done! 👏"];
 function cheer(name,x){
   const l=lastLog(name),w=+x.w||0,r=+x.r||0;let m=CHEERS[Math.floor(Math.random()*CHEERS.length)];
@@ -406,7 +482,7 @@ function goalFor(name,range){
 }
 function prev(){if(S.run.i>0){S.run.i--;save();run()}}
 function complete(n,skip){const k="s"+S.run.i;const d=S.run.data[k]=S.run.data[k]||{};
-  if(!skip&&d.sets){let auto=0;d.sets.forEach(x=>{if(!x.ok){x.ok=true;auto++}});if(auto)cheer(d.name,d.sets[d.sets.length-1])}
+  if(!skip&&d.sets){const st=curStep(k);d.sets.forEach(x=>{if(!x.ok&&repsOk(x.r)&&(st.sec==='warm'||kgOk(x.w))){x.ok=true}});d.edit=null}
   d.done=!skip;d.skipped=!!skip;S.run.i++;save();stopTimer();run();window.scrollTo(0,0)}
 function finish(st){
   const mins=Math.max(1,Math.round((Date.now()-S.run.started)/60000)),dn=PLAN.days[S.run.day];
