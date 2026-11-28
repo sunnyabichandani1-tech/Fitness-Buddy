@@ -149,7 +149,7 @@ async function sync(){
     setSync("Saving…");
     while(S.q&&S.q.length){const j=await api(S.q[0]);if(!j.ok)throw new Error(j.error||"failed");S.q.shift();save()}
     const j=await api();if(!j.ok)throw new Error(j.error||"failed");
-    if(!S.q.length){S.auth.photos=!!j.photos;if(j.joined)S.auth.joined=j.joined;applyRemote(j.data);save();setSync("Synced ✓");if((location.hash||"#/")==="#/")home()}
+    if(!S.q.length){S.auth.photos=!!j.photos;if(j.hasq!==undefined)S.auth.hasq=!!j.hasq;if(j.joined)S.auth.joined=j.joined;applyRemote(j.data);save();setSync("Synced ✓");if((location.hash||"#/")==="#/")home()}
   }catch(e){setSync(navigator.onLine?"Retry sync":"Offline")}
   finally{syncing=false}
 }
@@ -192,7 +192,10 @@ window.addEventListener("hashchange",route);
 
 /* ---------- login ---------- */
 let authMode="login",authMsg="";
+const QS=["Name of your first school","Your childhood nickname","Your favourite food as a child","City where you were born","Your first phone brand","Your best friend in school"];
+const qOpts=()=>QS.map(q=>`<option>${q}</option>`).join("");
 function authView(){
+  if(authMode==="forgot")return forgotView();
   const su=authMode==="signup";
   $("#app").innerHTML=`<div style="padding:28px 8px 0"><h1 style="font-size:30px;margin:0">💪 Fitness Buddy</h1><p class="sub" style="margin:6px 0 18px">Your own workout and progress tracker.</p>
   <div class="card">
@@ -200,8 +203,10 @@ function authView(){
     ${su?`<label class="sub">Your name</label><input id="an" autocomplete="name" placeholder="Name" style="margin-bottom:10px">`:""}
     <label class="sub">Mobile number</label><input id="ap" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10 digit number" style="margin-bottom:10px">
     <label class="sub">4 digit PIN</label><input id="ak" type="password" inputmode="numeric" maxlength="4" autocomplete="${su?"new-password":"current-password"}" placeholder="PIN" style="margin-bottom:10px">
+    ${su?`<label class="sub">Security question (to reset your PIN)</label><select id="aq" style="margin-bottom:8px">${qOpts()}</select><input id="aa" placeholder="Your answer" autocomplete="off" style="margin-bottom:10px">`:""}
     ${authMsg?`<div class="note">${esc(authMsg)}</div>`:""}
     <button class="btn" id="ab" onclick="doAuth()">${su?"Sign up":"Log in"}</button>
+    ${su?"":`<p class="sub" style="text-align:center;margin:12px 0 0"><a href="javascript:void 0" onclick="authMode='forgot';authMsg='';rstQ='';forgotView()" style="color:var(--pri);font-weight:600">Forgot PIN?</a></p>`}
     <p class="sub" style="text-align:center;margin:14px 0 0">${su?"Already have an account?":"New here?"} <a href="javascript:void 0" onclick="authMode='${su?"login":"signup"}';authMsg='';authView()" style="color:var(--pri);font-weight:600">${su?"Log in":"Sign up"}</a></p>
   </div>
   <p class="sub" style="text-align:center;margin-top:12px">Your data is private to your account. Photos stay on this phone.</p></div>`;
@@ -211,14 +216,56 @@ async function doAuth(){
   if(su&&!name)return authMsg="Please enter your name.",authView();
   if(phone.length<10)return authMsg="Enter a valid mobile number.",authView();
   if(!/^\d{4}$/.test(pin))return authMsg="PIN must be 4 digits.",authView();
+  const q=su?$("#aq").value:"",a=su?$("#aa").value.trim():"";
+  if(su&&a.replace(/\s/g,"").length<2)return authMsg="Please type an answer to the security question.",authView();
   const b=$("#ab");b.disabled=true;b.textContent="Please wait…";
   try{
-    const j=await api0({action:su?"signup":"login",phone,pin,name});
+    const j=await api0({action:su?"signup":"login",phone,pin,name,q,a});
     if(!j.ok){authMsg={exists:"This number already has an account. Please log in.",wrong:"Wrong number or PIN.",locked:"Too many tries. Please wait 15 minutes.","bad input":"Please check your details."}[j.error]||"Something went wrong. Try again.";authView();return}
-    S=seed();S.auth={token:j.token,phone,name:j.name,photos:!!j.photos,joined:j.joined||today()};S.photos=loadPhotos(phone);authMsg="";save();location.hash="#/";route();sync();
+    S=seed();S.auth={token:j.token,phone,name:j.name,photos:!!j.photos,joined:j.joined||today(),hasq:!!j.hasq};S.photos=loadPhotos(phone);authMsg="";save();location.hash="#/";route();sync();
   }catch(e){authMsg="No internet. Please try again.";authView()}
 }
 async function api0(body){const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify(body)});return r.json()}
+let rstQ="",rstPh="";
+function forgotView(){
+  $("#app").innerHTML=`<div style="padding:28px 8px 0"><h1 style="font-size:30px;margin:0">💪 Fitness Buddy</h1><p class="sub" style="margin:6px 0 18px">Reset your PIN.</p>
+  <div class="card"><h2 style="margin-top:0">Reset your PIN</h2>
+    <label class="sub">Mobile number</label><input id="rp" type="tel" inputmode="numeric" value="${esc(rstPh)}" placeholder="10 digit number" style="margin-bottom:10px">
+    ${rstQ?`<div class="note" style="background:var(--bg,#f3f0fa)"><span class="sub">Your question</span><br><b>${esc(rstQ)}</b></div>
+    <label class="sub">Your answer</label><input id="ra" placeholder="Answer" autocomplete="off" style="margin-bottom:10px">
+    <label class="sub">New 4 digit PIN</label><input id="rn" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password" placeholder="PIN" style="margin-bottom:10px">`:""}
+    ${authMsg?`<div class="note">${esc(authMsg)}</div>`:""}
+    <button class="btn" id="rb" onclick="${rstQ?"doReset()":"getQ()"}">${rstQ?"Set new PIN":"Next"}</button>
+    <p class="sub" style="text-align:center;margin:14px 0 0"><a href="javascript:void 0" onclick="authMode='login';authMsg='';authView()" style="color:var(--pri);font-weight:600">Back to log in</a></p>
+  </div></div>`;
+}
+async function getQ(){
+  const phone=$("#rp").value.replace(/\D/g,"");rstPh=phone;
+  if(phone.length<10)return authMsg="Enter a valid mobile number.",forgotView();
+  const b=$("#rb");b.disabled=true;b.textContent="Please wait…";
+  try{const j=await api0({action:"qget",phone});
+    if(!j.ok){authMsg=j.error==="noq"?"No security question found for this number. Ask Sunny to reset your PIN.":"Something went wrong. Try again.";rstQ="";forgotView();return}
+    rstQ=j.q;authMsg="";forgotView()
+  }catch(e){authMsg="No internet. Please try again.";forgotView()}
+}
+async function doReset(){
+  const phone=rstPh,a=$("#ra").value.trim(),pin=$("#rn").value;
+  if(a.replace(/\s/g,"").length<2)return authMsg="Please type your answer.",forgotView();
+  if(!/^\d{4}$/.test(pin))return authMsg="PIN must be 4 digits.",forgotView();
+  const b=$("#rb");b.disabled=true;b.textContent="Please wait…";
+  try{const j=await api0({action:"reset",phone,a,pin});
+    if(!j.ok){authMsg={wrong:"That answer is not right.",locked:"Too many tries. Please wait 15 minutes."}[j.error]||"Something went wrong. Try again.";forgotView();return}
+    S=seed();S.auth={token:j.token,phone,name:j.name,photos:!!j.photos,joined:j.joined||today(),hasq:true};S.photos=loadPhotos(phone);authMsg="";rstQ="";save();location.hash="#/";route();sync()
+  }catch(e){authMsg="No internet. Please try again.";forgotView()}
+}
+async function saveQ(){
+  const q=$("#hq").value,a=$("#ha").value.trim();
+  if(a.replace(/\s/g,"").length<2){$("#hm").textContent="Please type an answer.";return}
+  $("#hb").disabled=true;
+  try{const j=await api({action:"setq",q,a});
+    if(!j.ok)throw 0;S.auth.hasq=true;save();home()
+  }catch(e){$("#hb").disabled=false;$("#hm").textContent="Could not save. Check internet and try again."}
+}
 function logout(msg){S=seed();save();authMsg=msg||"";authMode="login";location.hash="#/";route()}
 
 
@@ -303,6 +350,7 @@ function home(){
   $("#app").innerHTML=`
   <div class="top"><div><h1>Hi ${esc(S.auth.name)} 👋</h1><div class="sub">${new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"})}</div></div><div style="display:flex;gap:6px"><button class="btn sec sm" id="sync" onclick="sync()">${syncText}</button><button class="btn sec sm" onclick="if(confirm('Log out of this device?'))logout()">Log out</button></div></div>
   ${S.weights.length?"":`<div class="note">Welcome! Add your first weight in the Log tab to start your progress charts.</div>`}
+  ${S.auth.hasq===false?`<div class="note"><b>Add a security question</b><br><span class="sub">So you can reset your PIN yourself.</span><select id="hq" style="margin:8px 0">${qOpts()}</select><input id="ha" placeholder="Your answer" autocomplete="off" style="margin-bottom:8px"><div id="hm" class="sub" style="color:#b3261e"></div><button class="btn sm" id="hb" onclick="saveQ()">Save</button></div>`:""}
   ${heroHtml()}
   ${S.sessions.length?weekCard():""}
   <div class="card"><div class="row sp"><h2 style="margin:0">Weight</h2><button class="btn sec sm" onclick="location.hash='#/log'">+ Add</button></div>
