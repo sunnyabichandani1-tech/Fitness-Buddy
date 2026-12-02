@@ -181,6 +181,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{font-size:12px;color
 .rit{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:15px}.rit span:first-child{cursor:pointer}
 .sw{width:42px;height:24px;border-radius:999px;border:0;background:#dcd8e6;position:relative;flex:none;padding:0}.sw::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}
 .sw.on{background:var(--pri)}.sw.on::after{left:21px}
+.lvt{display:inline-block;font-size:11px;border-radius:6px;padding:0 6px;margin-left:4px;background:#fbf1dc;color:#7a5410}
 </style>
 
 </head>
@@ -703,10 +704,10 @@ function normLib(rows){
   }).filter(e=>e.id&&e.n);
 }
 async function loadLib(force){
-  if(S.lib&&!force&&S.libAt&&Date.now()-S.libAt<6*3600*1000)return;
+  if(S.lib&&!force&&S.libV===2&&S.libAt&&Date.now()-S.libAt<6*3600*1000)return;
   try{
     const r=await fetch(API+"?action=library&token="+encodeURIComponent(S.auth.token));const j=await r.json();
-    if(j.ok&&j.lib&&j.lib.length){S.lib=normLib(j.lib);S.libAt=Date.now();save();rebuildPlan();const h=location.hash||"#/";if(!WIZ&&(h==="#/plan"||h==="#/"||h.startsWith("#/day")))route()}
+    if(j.ok&&j.lib&&j.lib.length){S.lib=normLib(j.lib);S.libAt=Date.now();S.libV=2;save();rebuildPlan();const h=location.hash||"#/";if(!WIZ&&(h==="#/plan"||h==="#/"||h.startsWith("#/day")))route()}
   }catch(e){}
 }
 function exById(id){return (S.lib||[]).find(e=>e.id===id)}
@@ -751,7 +752,8 @@ function applyPlanRemote(d){
   S.plan=p;
 }
 /* ---------- filters ---------- */
-function avail(e){
+function availAny(e){return avail(e,true)}
+function avail(e,anyLv){
   if(isWarm(e))return true;
   const su=S.setup;if(!su)return true;
   const wh=su.where||[];
@@ -761,7 +763,7 @@ function avail(e){
     const own=su.equipment||[];
     if(e.tags.length&&!e.tags.some(t=>own.includes(t)))return false;
   }
-  return e.lv===(su.level||"Beginner");
+  return anyLv||e.lv===(su.level||"Beginner");
 }
 function setupSummary(){
   const su=S.setup;if(!su)return"";
@@ -998,12 +1000,12 @@ function day(){
 let G=null,FP=[],FPK=null;
 function gList(){
   const d=S.plan[G.k],inDay=new Set(d.items.filter(x=>x.part===G.part).map(x=>x.id)),el=$("#gl");if(!el)return;
-  const pool=S.lib.filter(e=>avail(e)&&(G.part==="Main"?e.gs.includes("Strength"):e.gs.includes("Cardio")));
+  const q0=(G.q||"").trim(),pool=S.lib.filter(e=>(q0?availAny(e):avail(e))&&(G.part==="Main"?e.gs.includes("Strength"):e.gs.includes("Cardio")));
   const q=(G.q||"").trim().toLowerCase(),ps=d.parts||[];
   let L=q?pool.filter(e=>(e.n+" "+e.bp+" "+e.eq+" "+e.mm).toLowerCase().includes(q)):(G.part==="Main"&&ps.length?pool.filter(e=>ps.includes(e.bp)):pool);
   L=[...L.filter(e=>inDay.has(e.id)),...L.filter(e=>!inDay.has(e.id))];
   const hl=s=>{const t=esc(s);if(!q)return t;const i=s.toLowerCase().indexOf(q);return i<0?t:esc(s.slice(0,i))+"<mark>"+esc(s.slice(i,i+q.length))+"</mark>"+esc(s.slice(i+q.length))};
-  if($("#gf"))$("#gf").textContent=`${q?"Search in":"Showing"} ${setupSummary()} · ${L.length} exercise${L.length===1?"":"s"}`;
+  if(0)$("#gf").textContent=`${q?"Search in":"Showing"} ${setupSummary()} · ${L.length} exercise${L.length===1?"":"s"}`;
   const dn=FULL[WD.indexOf(G.k)];
   const itOf=id=>d.items.find(x=>x.id===id&&x.part===G.part);
   G.pend=G.pend||{};
@@ -1012,7 +1014,7 @@ function gList(){
     const rpe=m?`<input type="number" inputmode="numeric" min="1" max="999" value="${m[1]}" onchange="gRpN('${e.id}',0,this.value)" aria-label="${tm?"Time from":"Reps from"}">${m[2]?`<span>to</span><input type="number" inputmode="numeric" min="1" max="999" value="${m[2]}" onchange="gRpN('${e.id}',1,this.value)" aria-label="${tm?"Time to":"Reps to"}">`:""}${m[3]?`<span>${esc(m[3])}</span>`:""}`
       :`<input class="wide" value="${esc(dr)}" onchange="gRp('${e.id}',this.value)" aria-label="Reps or time">`;
     const ed=`<div class="sedit">${G.part==="Main"?`<span>Sets</span><button onclick="gSR('${e.id}',-1)" aria-label="Fewer sets">−</button><b>${ds}</b><button onclick="gSR('${e.id}',1)" aria-label="More sets">+</button>`:""}<span style="margin-left:${G.part==="Main"?"8px":"0"}">${tm?"Time":"Reps"}</span>${rpe}</div>`;
-    return `<div class="sitem ${op?"open":""} ${on?"on":""}"><div class="srow"><div class="sx" onclick="G.open=G.open==='${e.id}'?null:'${e.id}';gList()"><b>${hl(e.n)}</b><div class="sub">${esc(e.bp)} · ${ds} x ${esc(dr)}</div></div><a class="splay" href="${vidUrl(e)}" target="_blank" rel="noopener" aria-label="Watch ${esc(e.n)}">▶</a><span class="tk ${on?"on":""}" onclick="gTog('${e.id}')" role="button" aria-label="${on?"Remove":"Add"}">${on?"✓":""}</span></div>
+    return `<div class="sitem ${op?"open":""} ${on?"on":""}"><div class="srow"><div class="sx" onclick="G.open=G.open==='${e.id}'?null:'${e.id}';gList()"><b>${hl(e.n)}</b><div class="sub">${esc(e.bp)} · ${ds} x ${esc(dr)}${e.lv!==S.setup.level&&!isWarm(e)?` <span class="lvt">${LVN[e.lv]||e.lv}</span>`:""}</div></div><a class="splay" href="${vidUrl(e)}" target="_blank" rel="noopener" aria-label="Watch ${esc(e.n)}">▶</a><span class="tk ${on?"on":""}" onclick="gTog('${e.id}')" role="button" aria-label="${on?"Remove":"Add"}">${on?"✓":""}</span></div>
     ${on||op?ed:""}${op?exDetail(e,on,`gTog('${e.id}')`,dn):""}</div>`};
   const sel=d.items.filter(x=>x.part===G.part).map(x=>({it:x,e:exById(x.id)})).filter(x=>x.e);
   const rest=L.filter(e=>!inDay.has(e.id));
