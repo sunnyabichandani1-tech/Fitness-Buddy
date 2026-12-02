@@ -703,12 +703,23 @@ function normLib(rows){
     return e;
   }).filter(e=>e.id&&e.n);
 }
-async function loadLib(force){
-  if(S.lib&&!force&&S.libV===2&&S.libAt&&Date.now()-S.libAt<6*3600*1000)return;
-  try{
-    const r=await fetch(API+"?action=library&token="+encodeURIComponent(S.auth.token));const j=await r.json();
-    if(j.ok&&j.lib&&j.lib.length){S.lib=normLib(j.lib);S.libAt=Date.now();S.libV=2;save();rebuildPlan();const h=location.hash||"#/";if(!WIZ&&(h==="#/plan"||h==="#/"||h.startsWith("#/day")))route()}
-  }catch(e){}
+let LP=null;
+function loadLib(force){
+  if(S.lib&&!force&&S.libV===2&&S.libAt&&Date.now()-S.libAt<6*3600*1000)return Promise.resolve(true);
+  if(!S.auth)return Promise.resolve(!!S.lib);
+  if(LP)return LP;
+  LP=(async()=>{
+    for(let a=0;a<3;a++){
+      try{
+        const r=await fetch(API+"?action=library&token="+encodeURIComponent(S.auth.token));const j=await r.json();
+        if(j.ok&&j.lib&&j.lib.length){S.lib=normLib(j.lib);S.libAt=Date.now();S.libV=2;save();rebuildPlan();const h=location.hash||"#/";if(!WIZ&&(h==="#/plan"||h==="#/"||h.startsWith("#/day")))route();return true}
+        if(j.error==="auth")return !!S.lib;
+      }catch(e){}
+      await new Promise(r=>setTimeout(r,1500*(a+1)));
+    }
+    return !!S.lib;
+  })().finally(()=>{LP=null});
+  return LP;
 }
 function exById(id){return (S.lib||[]).find(e=>e.id===id)}
 function goalsOf(){return S.setup?String(S.setup.goal||"").split(",").filter(Boolean):[]}
@@ -791,7 +802,7 @@ const icon=n=>`<svg viewBox="0 0 24 24" width="34" height="34" fill="none" strok
 function tile(f,v,label,multi,sub){const on=multi?SU[f].includes(v):SU[f]===v;return `<button class="tile2 ${on?"on":""}" onclick="suPick('${f}','${v}',${!!multi})" aria-pressed="${on}"><span class="tck">✓</span>${icon(v)}<b>${label}</b>${sub?`<span class="tsub">${sub}</span>`:""}</button>`}
 
 let SU=null;
-function startSetup(){
+function startSetup(){loadLib();
   WIZ=true;const s=S.setup;
   SU={step:0,where:s?[...s.where]:[],equipment:s?[...s.equipment]:[],level:s?s.level:"",goal:s?goalsOf():[],days:s?[...s.days]:[],err:""};
   setupView();
@@ -837,8 +848,10 @@ function autoWarm(){const mob=(S.lib||[]).filter(isWarm),o=[];if(!mob.length)ret
   for(let j=0;j<2;j++){const e=mob[(WI++)%mob.length];o.push({id:e.id,part:"Warm up",sets:1,reps:e.rp})}
   for(let j=0;j<2;j++){const e=mob[(WI++)%mob.length];o.push({id:e.id,part:"Cool down",sets:1,reps:e.rp})}
   return o}
-function suFinish(){
-  if(!S.lib){toast("Library is still loading");return}
+async function suFinish(){
+  if(!S.lib){const bt=[...document.querySelectorAll('#app .btn')].pop();if(bt){bt.textContent='Loading exercises...';bt.disabled=true}
+    const ok=await loadLib(true);if(bt){bt.textContent='Finish';bt.disabled=false}
+    if(!ok||!S.lib){toast("Could not load exercises. Check your internet and tap Finish again.");return}}
   const old=S.plan||{},np={},days=DORD.map(w=>WD[w]).filter(k=>SU.days.includes(k));
   const eq=(SU.where.length===1&&SU.where[0]==="Home")?SU.equipment:[];
   S.setup={where:SU.where,equipment:eq,level:SU.level,goal:GOALS.filter(g=>SU.goal.includes(g)).join(","),days};
@@ -905,7 +918,7 @@ function heroHtml(){return PLAN.days.length?planNudge()+heroHtml0():heroHtml0()}
 /* ---------- week view ---------- */
 function plan(){
   if(!S.setup){$("#app").innerHTML=`<div class="top"><h1>My plan</h1></div><div class="hero"><h2 style="color:#fff;margin:4px 0">Build your weekly plan</h2><div class="sub">Pick your place, level, goal and workout days. Then build each day.</div><button class="btn" onclick="startSetup()">Start</button></div>`;return}
-  if(!S.lib){$("#app").innerHTML=`<div class="empty">Loading the library...</div>`;loadLib(true);return}
+  if(!S.lib){$("#app").innerHTML=`<div class="empty">Loading exercises...</div>`;loadLib(true).then(ok=>{if(!ok&&!S.lib)$("#app").innerHTML=`<div class="empty">Could not load exercises. Check your internet.</div><button class="btn" onclick="route()">Try again</button>`});return}
   const days=S.setup.days,ds={};days.forEach(k=>ds[k]=dStat(k));
   const ready=days.filter(k=>ds[k].st==="done").length,next=days.find(k=>ds[k].st!=="done");
   const rows=DORD.map(w=>{const k=WD[w],d=S.plan[k];
@@ -957,7 +970,7 @@ function pickHint(){return{Beginner:[3,4],Intermediate:[4,5],Advanced:[5,6]}[S.s
 function day(){
   const seg=location.hash.split("/"),k=seg[2]||"";
   if(!S.setup||!S.plan[k]){location.hash="#/plan";return}
-  if(!S.lib){$("#app").innerHTML=`<div class="empty">Loading the library...</div>`;loadLib(true);return}
+  if(!S.lib){$("#app").innerHTML=`<div class="empty">Loading exercises...</div>`;loadLib(true).then(ok=>{if(!ok&&!S.lib)$("#app").innerHTML=`<div class="empty">Could not load exercises. Check your internet.</div><button class="btn" onclick="route()">Try again</button>`});return}
   const steps=gSteps(k),stat=dStat(k),sc=secOf(k);
   let cur=UNSLUG[seg[3]];if(!cur||!steps.includes(cur))cur=stat.st==="done"?"Review":steps[0];
   const ix=steps.indexOf(cur),prev=steps[ix-1],nextS=steps[ix+1],d=S.plan[k],dn=FULL[WD.indexOf(k)];
@@ -1156,7 +1169,7 @@ function showEx(id){
 function lib(){location.hash="#/plan"}
 function toast(t){const el=$("#toast");if(!el)return;el.innerHTML=`<div class="toast">${esc(t)}</div>`;clearTimeout(window._tt);window._tt=setTimeout(()=>{el.innerHTML=""},2000)}
 
-route();sync();
+route();sync();if(S.auth)loadLib();
 </script>
 </body>
 </html>
